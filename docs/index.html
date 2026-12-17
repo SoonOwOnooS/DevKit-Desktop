@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <meta name="theme-color" content="#fcf8f2">
-<title>DevKit 下载 · 莉莉娅丝的 Windows 桌面工具箱</title>
+<title>DevKit 下载 · 莉莉娅丝的 Windows 桌面助手</title>
 <meta name="description" content="下载 DevKit Windows x64 便携版。在同一个窗口里绘画、给 2D 角色绑定骨骼、预览动作，还可以让莉莉娅丝住进桌面。">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self'">
 <link rel="canonical" href="https://soonowonoos.github.io/DevKit-Desktop/">
-<meta property="og:title" content="DevKit · 莉莉娅丝的桌面工具箱">
+<meta property="og:title" content="DevKit · 莉莉娅丝的桌面助手">
+<meta property="og:url" content="https://soonowonoos.github.io/DevKit-Desktop/">
 <meta property="og:type" content="website">
 <meta property="og:description" content="在 Windows 上从一张分层画稿开始，给角色补图、绑定骨骼、预览动作。">
 <meta property="og:image" content="https://soonowonoos.github.io/DevKit-Desktop/art/linked-paint.png">
 <link rel="icon" type="image/png" href="art/mark.png">
-<link rel="stylesheet" href="style.css">
-<link rel="preload" as="image" href="art/portrait.png">
-<script src="main.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="preload" as="image" href="art/lilias.webp">
+<script src="main.js?v=2" defer></script>
 </head>
 <body>
-<!-- Windows desktop app. Product stage with the original character, paper ground, wine and brass accents from the client. -->
+<!-- Software · product stage · cream / wine / brass · centred navigation · monogram and wordmark · client rig and recordings · word highlight -->
 <a class="skip skip-link" href="#main">跳到下载区</a>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 3h9.4v8.4H2zm10.6 0H22v8.4h-9.4zM2 12.6h9.4V21H2zm10.6 0H22V21h-9.4z"/></symbol>
@@ -29,66 +30,132 @@
 <symbol id="star" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0C22.5 16 24 17.5 40 20C24 22.5 22.5 24 20 40C17.5 24 16 22.5 0 20C16 17.5 17.5 16 20 0Z"/></symbol>
 <symbol id="coffee" viewBox="0 0 32 32"><path d="M5 12H23V18Q23 25 14 25T5 18ZM23 13H26C31 13 30 20 23 20M3 28H26M10 9Q12 7 10 5M16 9C20 5 14 5 17 2"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><path d="M9 8h11v13H9zM15 5V3H4v13h2"/></symbol>
+
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="2.8" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5Z" fill="currentColor"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M19.8 15.4A8.6 8.6 0 0 1 8.6 4.2 8.6 8.6 0 1 0 19.8 15.4ZM17 3v5M14.5 5.5h5"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M19 19l-1.4-1.4M5 19l1.4-1.4M19 5l-1.4 1.4"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="collapse" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m0 6h-5v5M4 15h5v5"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1ZM13 7l4 4m-13 5 4 4"/></symbol>
+<symbol id="bone" viewBox="0 0 24 24"><circle cx="5" cy="16" r="2.8"/><circle cx="12" cy="6" r="2.8"/><circle cx="19" cy="18" r="2.8"/><path d="M6.6 13.6l3.8-5.2m3.1 0 4.1 7"/></symbol>
+<symbol id="cat" viewBox="0 0 24 24"><path d="M3 6q0-4 4 0l1.5 1a14 14 0 0 1 7 0L17 6q4-4 4 0v6a9 8.5 0 0 1-18 0ZM8.5 11v1m7-1v1m-5 2.5q1.5 1.5 3 0"/></symbol>
 </svg>
 <header class="nav"><div class="wrap navbar">
-<a class="brand" href="#download"><img src="art/mark.png" width="43" height="43" alt="">DevKit</a>
-<nav aria-label="主导航"><a href="#download">下载</a><a href="#tour">功能一览</a><a href="#lilias">莉莉娅丝</a></nav>
+<a class="brand" href="#download"><img src="art/mark.png" width="41" height="41" alt="">DevKit</a>
+<nav aria-label="主导航"><a href="#download">下载</a><a href="#tour">功能演示</a><a href="#lilias">莉莉娅丝</a></nav>
+<div class="controls">
+<button class="icon" id="motion" aria-label="暂停页面动画" title="暂停页面动画"><svg><use href="#pause"/></svg></button>
+<button class="icon" id="theme" aria-label="切换到夜间" title="切换到夜间"><svg><use href="#moon"/></svg></button>
 <a class="github" href="https://github.com/SoonOwOnooS/DevKit-Desktop">GitHub <svg><use href="#arrow"/></svg></a>
+</div>
 </div></header>
 <main id="main">
 <section class="hero hero--product" id="download" data-enter aria-labelledby="hero-h">
+
+<div class="backdrop" aria-hidden="true">
+  <div class="plate"></div><div class="ribbon"></div><div class="weave"></div>
+  <div class="strands"></div><div class="marks"></div>
+</div>
 <div class="wrap hero__in">
 <div class="hero__head">
-<div class="kicker">WINDOWS　/　DESKTOP TOOLKIT</div>
-<h1 id="hero-h" data-enter-whole>DevKit</h1>
-<p class="subtitle">莉莉娅丝的桌面工具箱</p>
-<p class="hero__lead">打开一张分层画稿，补几笔，绑好骨骼，<br>按下播放，看看角色动起来的样子。</p>
+<div class="kicker"><i></i>WINDOWS　/　DESKTOP ASSISTANT</div>
+<h1 id="hero-h" data-enter-whole><span class="sr">DevKit Windows 版</span>
+<svg class="wordmark" viewBox="0 0 478 127" aria-hidden="true" fill="currentColor" stroke="none">
+<g transform="translate(16 6) skewX(-7)">
+<path fill-rule="evenodd" d="M0 0H42C80 0 101 21 101 56S78 112 41 112H0V49L28 30V89H41C62 89 73 76 73 56S62 23 41 23H0Z"/>
+<path d="M184 78H129Q132 95 152 93Q166 93 178 86V106Q167 114 148 114Q103 114 103 72Q103 28 145 28Q188 28 184 78M129 62H159Q157 47 145 47Q132 47 129 62Z" fill-rule="evenodd"/>
+<path d="M184 30H214L230 85L247 30H275L244 112H215Z"/>
+<path d="M282 0H310V46L347 0H380L338 51L379 112H346L319 72L310 83V112H282Z"/>
+<path d="M385 30H411V112H385Z"/>
+<path d="M421 11L447 1V30H465V51H447V81Q447 97 465 91V111Q457 114 447 114Q421 114 421 87Z"/>
+<path fill="var(--hot)" d="M398 -5 413 9 398 23 383 9Z"/>
+</g></svg>
+<span class="subtitle">莉莉娅丝的桌面助手</span></h1>
+<p class="hero__lead">给角色补几笔，绑上骨骼，看她动起来。<br>忙完了，把她拖到桌面，陪你聊会儿天。</p>
 <div class="btn-row">
 <a class="btn primary" href="https://github.com/SoonOwOnooS/DevKit-Desktop/releases/latest/download/DevKit-Windows-x64.zip"><svg><use href="#win"/></svg>下载 Windows 版<svg class="down"><use href="#down"/></svg></a>
 <a class="link" href="https://github.com/SoonOwOnooS/DevKit-Desktop/blob/main/PORTABLE.md" id="how">使用说明 <span>↗</span></a>
 </div>
-<p class="facts">v5.3.6.4 <b>·</b> x64 <b>·</b> ZIP <b>·</b> <span id="bytes">124.5 MB</span></p>
+<p class="facts">v5.3.6.4　·　x64　·　ZIP　·　124.5 MB</p>
 </div>
+
 <div class="hero__stage" data-enter-media>
-<div class="dial" aria-hidden="true">
-<div class="sweep"></div><div class="ticks"></div><div class="sweep second"></div><i></i><i></i><i></i>
+<div class="orb" aria-hidden="true">
+ <div class="disc"></div>
+ <div class="dial">
+  <svg viewBox="0 0 600 600" class="orbit">
+   <circle cx="300" cy="300" r="294" stroke-dasharray="329 32 74 27" stroke-width="1"/>
+   <circle cx="300" cy="300" r="285" stroke-dasharray="67 250 17 113" stroke-width="5"/>
+   <circle cx="300" cy="300" r="276" stroke-dasharray="1 13.45" stroke-width="8"/>
+   <path d="m300 0 6 6-6 6-6-6zM0 300l6-6 6 6-6 6zM600 300l-6-6-6 6 6 6zM300 600l6-6-6-6-6 6z" fill="currentColor"/>
+  </svg>
+  <svg viewBox="0 0 600 600" class="orbit inner">
+   <circle cx="300" cy="300" r="260" stroke-width="1"/>
+   <circle cx="300" cy="300" r="260" stroke-dasharray="33 128 74 331" stroke-width="4"/>
+   <circle cx="300" cy="300" r="252" stroke-dasharray="1 3" stroke-width="3"/>
+   <circle cx="40" cy="300" r="6" fill="var(--paper)"/><circle cx="560" cy="300" r="6" fill="var(--paper)"/>
+  </svg>
+ </div>
+ <div class="glyph g1"><svg><use href="#star"/></svg></div><div class="glyph g2"><svg><use href="#star"/></svg></div>
+ <div class="glyph g3"><svg><use href="#star"/></svg></div>
 </div>
-<svg class="glint g1" aria-hidden="true"><use href="#star"/></svg><svg class="glint g2" aria-hidden="true"><use href="#star"/></svg>
-<div class="figure" role="img" aria-label="莉莉娅丝，戴着花饰贝雷帽和 DevKit 工牌的桌面助手"></div>
-<a class="badge" href="#lilias"><svg aria-hidden="true"><use href="#coffee"/></svg><span>莉莉娅丝<small lang="ja">リリアス</small></span><svg class="arr"><use href="#arrow"/></svg></a>
+<div class="pose half">
+ <div class="figure">
+ <img class="still" src="art/lilias.webp" width="880" height="1024" fetchpriority="high" alt="戴花饰贝雷帽和 DevKit 工牌的莉莉娅丝">
+ <video id="actor" muted playsinline loop preload="none" aria-hidden="true" data-src="art/lilias.webm"></video>
+ </div>
 </div>
-<a class="more" href="#tour">探索功能 <span>↓</span></a>
+<div class="pose full" aria-hidden="true">
+ <div class="figure">
+  <img class="still" src="art/figure.webp" width="528" height="1156" alt="">
+  <video id="standing" muted playsinline loop preload="none" aria-hidden="true" data-src="art/figure.webm"></video>
+ </div>
+</div>
+<div class="pose-hit"><button type="button" class="greet" id="pose" aria-label="切换到全身" title="切换到全身"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button></div>
+<a class="badge" href="#lilias"><svg aria-hidden="true"><use href="#coffee"/></svg><span>莉莉娅丝<small>LILIAS</small></span><svg class="arr"><use href="#arrow"/></svg></a>
+</div>
+<a class="more" href="#tour"><span>↓</span>观看演示</a>
 </div>
 </section>
 <section class="section tour" id="tour" aria-labelledby="tour-h">
 <div class="wrap split">
 <div class="tools">
-<p class="kicker">01　/　WORKSPACE</p>
-<h2 id="tour-h">从画稿到动作</h2>
+<p class="kicker"><i></i>01　/　WORKSPACE</p>
+<h2 id="tour-h">从画稿到桌面</h2>
 <p class="intro">在画布和角色工作室之间按 <kbd>Ctrl</kbd> + <kbd>Enter</kbd>，就能把补好的图传回原来的骨架。</p>
 <div class="tabs" role="tablist" aria-label="查看客户端界面" aria-orientation="vertical">
-<button type="button" role="tab" aria-selected="true" aria-controls="paint" id="t-paint"><span>01</span>绘画工作区<i aria-hidden="true"></i></button>
-<button type="button" role="tab" aria-selected="false" aria-controls="studio" id="t-studio" tabindex="-1"><span>02</span>角色工作室<i aria-hidden="true"></i></button>
-<button type="button" role="tab" aria-selected="false" aria-controls="pet" id="t-pet" tabindex="-1"><span>03</span>桌面陪伴<i aria-hidden="true"></i></button>
+<button type="button" role="tab" aria-selected="true" aria-controls="paint" id="t-paint"><svg aria-hidden="true"><use href="#pen"/></svg>绘画工作区<i aria-hidden="true"></i></button>
+<button type="button" role="tab" aria-selected="false" aria-controls="studio" id="t-studio" tabindex="-1"><svg aria-hidden="true"><use href="#bone"/></svg>角色工作室<i aria-hidden="true"></i></button>
+<button type="button" role="tab" aria-selected="false" aria-controls="pet" id="t-pet" tabindex="-1"><svg aria-hidden="true"><use href="#cat"/></svg>桌面陪伴<i aria-hidden="true"></i></button>
 </div>
 </div>
+
 <div class="preview">
-<div role="tabpanel" id="paint" aria-labelledby="t-paint"><img src="art/linked-paint.png" alt="绘画区显示莉莉娅丝的 54 个图层、笔尖、色板与笔压控制" width="776" height="585" loading="lazy"></div>
-<div role="tabpanel" id="studio" aria-labelledby="t-studio" hidden><img src="art/editor-small.png" alt="角色工作室中查看手臂骨链、部件绑定和动作时间轴" width="776" height="585" loading="lazy"></div>
-<div role="tabpanel" id="pet" aria-labelledby="t-pet" hidden><img src="art/companion.png" alt="莉莉娅丝的角色问答与桌宠入口" width="776" height="585" loading="lazy"></div>
+<div class="monitor">
+<div class="windows">
+<div role="tabpanel" id="paint" aria-labelledby="t-paint"><video playsinline muted preload="none" poster="art/linked-paint.png" data-src="art/paint.mp4" aria-label="实录，画笔绘制星芒并调整裙子颜色"></video></div>
+<div role="tabpanel" id="studio" aria-labelledby="t-studio" hidden><video playsinline muted preload="none" poster="art/editor-small.png" data-src="art/bind.mp4" aria-label="实录，调整手臂骨链并预览动作"></video></div>
+<div role="tabpanel" id="pet" aria-labelledby="t-pet" hidden><video playsinline muted preload="none" poster="art/companion.png" data-src="art/pet.mp4" aria-label="实录，在桌面拖动莉莉娅丝并切换半身和全身"></video></div>
 </div>
+<div class="transport">
+<button class="icon" id="playClip" aria-label="播放演示"><svg><use href="#play"/></svg></button>
+<input type="range" id="seek" aria-label="演示进度" min="0" max="1000" value="0">
+<label for="seek" id="duration">00:00</label>
+<button class="icon" id="expandClip" aria-label="放大查看"><svg><use href="#expand"/></svg></button>
+</div></div></div>
 </div>
 </section>
 <section id="lilias" class="section dossier" aria-labelledby="name">
 <div class="wrap split">
 <div class="bio">
-<p class="kicker">02　/　LILIAS</p>
+<p class="kicker"><i></i>02　/　LILIAS</p>
 <h2 id="name">莉莉娅丝</h2>
 <blockquote data-moment="word-highlight"><p class="mo-wh__text">「要请我去你的项目上班？<br>那就帮我在<strong>工作经历</strong>里添一行吧。」</p></blockquote>
-<p class="intro">她喜欢咖啡、茶，还有跟朋友在网上聊天。<br>这条小约定只为好玩，使用软件无需登记。</p>
+<p class="intro">她喜欢咖啡、茶，还有跟朋友在网上聊天。<br>使用莉莉娅丝无需登记，写工作经历只是个小彩蛋。</p>
 <a class="link" href="https://github.com/SoonOwOnooS/DevKit-Desktop/blob/main/CHARACTER.md">查看角色使用约定 <span>↗</span></a>
 </div>
-<article class="record">
+<article class="record"><span class="stamp" aria-hidden="true"></span>
 <div class="line"><h3>工作经历</h3><svg aria-hidden="true"><use href="#coffee"/></svg></div>
 <div class="job"><i></i><b>DevKit</b><span>桌面助手</span><em>在职</em></div>
 <div class="job"><i></i><b>某咖啡馆网站</b><span>网页助手</span><em>兼职</em></div>
