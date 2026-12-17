@@ -10,6 +10,7 @@ const clips = [...document.querySelectorAll('.windows video')]
 const tabs = [...document.querySelectorAll('[role=tab]')]
 const monitor = $('.monitor')
 const info = $('#install')
+const stage = $('.hero__stage')
 const saveData = navigator.connection?.saveData
 let stopped = quiet.matches || !!saveData
 let manualPause = false, manualPlay = false, current = 0
@@ -51,6 +52,7 @@ for (const actor of actors) {
 }
 function sync() {
   const idle = document.hidden || info.open
+  if (idle || !onStage) stopVoice()
   root.toggleAttribute('data-away', idle || !onStage)
   actors.forEach((actor, i) => {
     const selected = i === Number(standing)
@@ -79,6 +81,7 @@ document.addEventListener('focusin', ({target}) => {
     target.scrollIntoView({block:'center',behavior:'instant'})
   }
 })
+const stopVoice = setupVoice()
 const observer = new IntersectionObserver(entries => {
   for (const item of entries) {
     if (item.target === monitor) onScreen = item.intersectionRatio >= .28
@@ -86,7 +89,7 @@ const observer = new IntersectionObserver(entries => {
   }
   sync()
 }, {threshold:[0, .28]})
-observer.observe($('.hero'))
+observer.observe(stage)
 observer.observe(monitor)
 motion()
 
@@ -117,7 +120,6 @@ theme.addEventListener('click', event => {
 })
 
 // Both views use the same stage coordinates. The two clips meet at a single stepped edge.
-const stage = $('.hero__stage')
 pose.onclick = event => {
   standing = !standing
   stage.classList.toggle('instant', !event.detail || stopped || quiet.matches)
@@ -126,6 +128,118 @@ pose.onclick = event => {
   $('.half').setAttribute('aria-hidden', String(standing))
   $('.full').setAttribute('aria-hidden', String(!standing))
   sync()
+}
+
+function setupVoice() {
+  const button = $('#voice')
+  const caption = $('#translation')
+  const status = $('#spoken')
+  const lines = [
+    ['hello', '你好，我是莉莉娅丝。'],
+    ['desktop', '桌面一角，能借我用一下吗？'],
+    ['make', '今天一起做点什么呢？'],
+    ['coffee', '咖啡泡好了，歇一会儿吧？'],
+    ['cloud', '那朵云，要用多少个方块呢？']
+  ]
+  const mouths = actors.map(video => {
+    const mouth = document.createElement('span')
+    mouth.className = 'mouth'
+    mouth.hidden = true
+    mouth.setAttribute('aria-hidden','true')
+    video.after(mouth)
+    return mouth
+  })
+  let audio, data, loading, frame, retryTimer, next = 0
+  function loadMouths() {
+    if (data || loading || stopped) return
+    // Optional animation data. Speech and captions also work with just the still.
+    loading = fetch('art/voice/sync.json')
+      .then(response => {
+        if (!response.ok) throw Error('No animation track')
+        return response.json()
+      })
+      .then(track => {
+        track.frames.forEach(({width}, i) => { mouths[i].style.width = 100*76/width+'%' })
+        data = track
+      })
+      .catch(() => { loading = null })
+  }
+  function animate() {
+    if (!audio) return
+    // Audio levels are sampled every 20 ms, rig positions at 30 Hz before video encoding.
+    // Tie mouth opening to audio time and location to the visible character frame.
+    const level = stopped ? 0 : Number(data?.levels[lines[next][0]][Math.floor(audio.currentTime*50)]) || 0
+    mouths.forEach((mouth, i) => {
+      const actor = actors[i]
+      mouth.hidden = !level
+      if (mouth.hidden) return
+      const {coords} = data.frames[i]
+      // Both WebP fallbacks show the first frame, including on browsers without VP9 alpha.
+      const time = actor.parentElement.classList.contains('running') ? actor.currentTime : 0
+      const offset = 2*(Math.floor(time*30) % (coords.length/2))
+      // Coordinates are in quarter units of the original rig. Tiles are 76 x 48.
+      const x = coords[offset]/(4*76)*100-50
+      const y = coords[offset+1]/(4*48)*100-50
+      mouth.style.transform = 'translate('+x+'%,'+y+'%)'
+      mouth.style.backgroundPositionX = (level-1)*12.5+'%'
+    })
+    frame = requestAnimationFrame(animate)
+  }
+  function reset() {
+    caption.textContent = '日语原声'
+    status.textContent = ''
+    button.setAttribute('aria-label','播放莉莉娅丝的日语原声')
+    button.title = '听莉莉娅丝说日语'
+  }
+  function stop(failed = false) {
+    if (!audio) return
+    const active = audio
+    audio = null
+    cancelAnimationFrame(frame)
+    active.pause()
+    active.removeAttribute('src')
+    active.load()
+    mouths.forEach(mouth => { mouth.hidden = true })
+    button.classList.remove('speaking','pending')
+    reset()
+    if (failed) {
+      caption.textContent = '点击重试'
+      status.textContent = '语音未能播放，请重试'
+      button.setAttribute('aria-label',status.textContent)
+      retryTimer = setTimeout(reset, 3500)
+    } else {
+      next = (next+1) % lines.length
+    }
+  }
+  button.onclick = () => {
+    if (audio) return stop()
+    clearTimeout(retryTimer)
+    const [id, text] = lines[next]
+    const clip = audio = new Audio()
+    button.setAttribute('aria-label','停止播放日语原声')
+    button.title = '停止播放'
+    button.classList.add('pending')
+    caption.textContent = '载入中…'
+    clip.onplaying = () => {
+      if (audio !== clip) return
+      caption.textContent = status.textContent = text
+      button.classList.remove('pending')
+      button.classList.add('speaking')
+      cancelAnimationFrame(frame)
+      animate()
+    }
+    clip.onended = () => { if (audio === clip) stop() }
+    clip.onpause = () => { if (audio === clip && !clip.ended) stop() }
+    clip.onerror = () => { if (audio === clip) stop(true) }
+    // Start directly in the tap handler, including on mobile Safari.
+    clip.src = 'art/voice/'+id+'.mp3'
+    clip.play().catch(clip.onerror)
+    loadMouths()
+  }
+  window.addEventListener('pagehide', () => stop())
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') stop() })
+  button.hidden = false
+  return stop
 }
 
 const notes = [

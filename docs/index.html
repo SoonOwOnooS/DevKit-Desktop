@@ -16,9 +16,9 @@
 <meta property="og:description" content="在 Windows 上从一张分层画稿开始，给角色补图、绑定骨骼、预览动作。">
 <meta property="og:image" content="https://soonowonoos.github.io/DevKit-Desktop/art/linked-paint.png">
 <link rel="icon" type="image/png" href="art/mark.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <link rel="preload" as="image" href="art/lilias.webp">
-<script src="main.js?v=3" defer></script>
+<script src="main.js?v=4" defer></script>
 </head>
 <body>
 <!-- Software · product stage · cream / wine / brass · centred navigation · monogram and wordmark · client rig and recordings · word highlight -->
@@ -112,6 +112,13 @@
   <video id="standing" muted playsinline loop preload="none" aria-hidden="true" data-src="art/figure.webm"></video>
  </div>
 </div>
+<button class="voice" id="voice" type="button" aria-label="播放莉莉娅丝的日语原声" title="听莉莉娅丝说日语" hidden>
+ <span class="voice-panel">
+  <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <span id="translation">日语原声</span><span class="stop-mark" aria-hidden="true"></span>
+ </span>
+</button>
+<span class="sr" role="status" id="spoken"></span>
 <div class="pose-hit"><button type="button" class="greet" id="pose" aria-label="切换到全身" title="切换到全身"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button></div>
 <a class="badge" href="#lilias"><svg aria-hidden="true"><use href="#coffee"/></svg><span>莉莉娅丝<small>LILIAS</small></span><svg class="arr"><use href="#arrow"/></svg></a>
 </div>
@@ -169,7 +176,7 @@
 </div>
 </section>
 </main>
-<footer class="closing"><div class="wrap foot"><a href="#download" class="brand"><img src="art/mark.png" width="34" height="34" alt="">DevKit</a><a href="https://github.com/SoonOwOnooS/DevKit-Desktop/blob/main/LICENSE">MIT 代码许可</a><a href="https://github.com/SoonOwOnooS/DevKit-Desktop/blob/main/app/desktop/design/music/CREDITS.md">音乐与语音署名</a><a href="https://github.com/SoonOwOnooS/DevKit-Desktop/releases">所有版本 ↗</a></div></footer>
+<footer class="closing"><div class="wrap foot"><a href="#download" class="brand"><img src="art/mark.png" width="34" height="34" alt="">DevKit</a><small lang="ja">VOICEVOX:ナースロボ＿タイプＴ</small><a href="https://github.com/SoonOwOnooS/DevKit-Desktop/blob/main/LICENSE">MIT 代码许可</a><a href="https://github.com/SoonOwOnooS/DevKit-Desktop/blob/main/app/desktop/design/music/CREDITS.md">音乐与语音署名</a><a href="https://github.com/SoonOwOnooS/DevKit-Desktop/releases">所有版本 ↗</a></div></footer>
 <dialog id="install" aria-labelledby="install-title">
 <button type="button" id="close" aria-label="关闭说明">×</button>
 <p class="kicker"><i></i>WINDOWS x64</p><h2 id="install-title">第一次打开 DevKit</h2>

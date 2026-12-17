@@ -106,7 +106,6 @@ section{scroll-margin-top:var(--cap)}
 .full .figure{width:auto;height:94%;top:2.5%;aspect-ratio:528/1156}
 .pose-hit{position:absolute;inset:6% 24% 9%;display:flex;justify-content:flex-end;align-items:center;pointer-events:none}
 .greet{pointer-events:auto;border-radius:50%;margin-right:-34%}
-.greet:before{content:"";position:absolute;inset:0;border-radius:46%}
 .greet:active{transform:none}
 .greet span{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;outline:1px solid var(--paper);outline-offset:4px;display:grid;place-items:center;color:var(--wine);background:var(--paper);box-shadow:0 3px 9px #5b303132;transition:transform .2s var(--ease)}
 .greet:hover span{transform:scale(1.09)}
@@ -119,6 +118,32 @@ section{scroll-margin-top:var(--cap)}
 .badge small{display:block;letter-spacing:.36em;font:600 11px/1.5 var(--mono);margin-top:3px}
 .badge svg:first-child{width:31px;height:31px;color:var(--hot)}
 .badge .arr{margin-left:8px;width:19px}
+/* Speech follows the same two poses as the idle video. */
+.mouth{position:absolute;left:0;top:0;aspect-ratio:76/48;background:url(art/voice/mouth.png) 0 0/900% 100% no-repeat}
+.voice{position:absolute;inset:0;pointer-events:none;--side:10%;--room:234px;--baseline:calc(6.5% + 39px)}
+.voice:before{content:"";position:absolute;inset:5% 24% 9%;border-radius:46%;pointer-events:auto}
+.wide .voice:before{inset:3% 33% 6%}
+.voice:active{transform:none}
+.voice:focus-visible{outline:none}
+.voice:focus-visible .voice-panel{outline:3px solid #249f98;outline-offset:4px}
+#translation{text-wrap:balance}
+.wide .voice .voice-panel{max-width:calc(39% - var(--side))}
+.voice-panel{position:absolute;left:var(--side);bottom:var(--baseline);translate:0 50%;width:max-content;max-width:calc(100% - 2 * var(--side) - var(--room));min-height:50px;
+ display:flex;align-items:center;gap:12px;padding:10px 20px;pointer-events:auto;background:#633049;color:#fffaf3;border-left:3px solid #efac7a;box-shadow:4px 4px 0 #51203533;
+ font-size:16px;font-weight:600;text-align:left;line-height:1.55;transition:background-color .2s}
+.voice:hover .voice-panel{background:#803c56}
+[data-night] .voice-panel{background:#243b56;border:1px solid var(--line);border-left:3px solid var(--sea)}
+[data-night] .voice:hover .voice-panel{background:#324e70}
+.wave{display:flex;gap:2px;align-items:center;height:24px;color:#ffd49b}
+.wave i{width:2px;height:7px;background:currentColor}
+.wave i:nth-child(2){height:16px;animation-delay:-.3s}
+.wave i:nth-child(3){height:22px;animation-delay:-.12s}
+.wave i:nth-child(4){height:13px;animation-delay:-.42s}
+.wave i:last-child{animation-delay:-.24s}
+.speaking .wave i{animation-name:sound;animation-duration:.62s;animation-iteration-count:infinite}
+@keyframes sound{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+:is(.speaking,.pending) .stop-mark{flex:none;width:9px;height:9px;background:currentColor}
+.foot small{color:var(--muted);font-size:12px}
 /* Workflow */
 .section{position:relative;isolation:isolate;display:flex;align-items:center;padding-block:clamp(60px,8vh,138px);min-height:calc(100svh - var(--cap))}
 .split{display:grid;grid-template-columns:32% 63%;gap:5%;align-items:center}
@@ -396,3 +421,25 @@ html[data-paused] .windows>div.enter{animation:none}
  .hero__lead{margin:10px 0 14px}
 }
 html:has(:focus-visible){scroll-behavior:auto}
+@media(min-width:921px) and (max-width:1250px){
+ .voice{--side:10%;--room:222px}
+ .voice-panel{font-size:15px;gap:9px;padding:9px 14px}
+}
+@media(max-width:920px){
+ .voice{--side:6%;--room:216px;--baseline:calc(6% + 34px)}
+ .foot small{order:2;flex-basis:100%;padding:0 0 12px}
+}
+@media(max-width:550px){
+ .hero__stage{min-height:calc(55vw + 92px)}
+ .voice{--room:155px;--baseline:calc(6% + 29px)}
+ .wide .voice{--baseline:calc(4% + 24.5px)}
+ .voice-panel{gap:9px;min-height:46px;padding:8px 13px;font-size:14px}
+ .speaking .voice-panel{gap:6px;padding:6px 9px;line-height:1.45}
+ .speaking .wave{display:none}
+ .foot small{padding:0 0 5px}
+}
+@media(max-width:359px){
+ .voice-panel{padding-inline:8px;gap:6px;font-size:13px}
+ .voice{--room:151px}
+ .wide .speaking .voice-panel{padding-inline:6px}
+}
