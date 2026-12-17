@@ -182,6 +182,8 @@ output{display:block;overflow-wrap:anywhere;padding:21px 0;color:var(--wine);lin
 .copyrow{gap:14px;flex-wrap:wrap}
 .copyrow small{color:var(--muted)}
 .copyrow .btn{padding:0 18px;font-size:15px}
+.copyrow .btn:disabled{opacity:.5;cursor:default;pointer-events:none}
+output:empty{padding:10px 0}
 .stamp{position:absolute;pointer-events:none;right:10%;top:34px;transform:rotate(-10deg);color:var(--sea);border:2px solid currentColor;outline:1px solid;outline-offset:3px;padding:6px 12px;opacity:0;font-size:15px;font-weight:800;letter-spacing:.18em}
 .stamp.sealed{animation:stamp 2s both}
 .foot{gap:clamp(14px,3vw,45px);min-height:94px;flex-wrap:wrap}

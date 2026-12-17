@@ -2,9 +2,9 @@
 
 Windows x64 桌面工具箱。给分层角色补图、绑定骨骼、播放动作，或者把莉莉娅丝留在桌面上。
 
-**[打开下载网页](https://soonowonoos.github.io/DevKit-Desktop/)　·　[下载 Windows 便携版](https://github.com/SoonOwOnooS/DevKit-Desktop/releases/latest/download/DevKit-Windows-x64.zip)　·　[查看更新和校验值](https://github.com/SoonOwOnooS/DevKit-Desktop/releases/latest)**
+**[打开下载网页](https://soonowonoos.github.io/DevKit-Desktop/)　·　[下载 Windows EXE](https://github.com/SoonOwOnooS/DevKit-Desktop/releases/latest/download/DevKit-Windows-x64.exe)　·　[备用 ZIP](https://github.com/SoonOwOnooS/DevKit-Desktop/releases/latest/download/DevKit-Windows-x64.zip)　·　[查看更新和校验值](https://github.com/SoonOwOnooS/DevKit-Desktop/releases/latest)**
 
-完整解压 ZIP，进入 DevKit 文件夹并运行 DevKit.exe。Windows 10 / 11 x64，需要 .NET Framework 4.8。便携版自带 Node.js，无需安装开发环境。请把文件夹放在当前用户可写的位置。
+下载后双击 DevKit-Windows-x64.exe 即可打开。首次运行会在本机准备程序文件，之后双击同一个文件即可再次启动。Windows 10 / 11 x64，需要 .NET Framework 4.8。程序自带 Node.js。也可以完整解压备用 ZIP，进入 DevKit 文件夹并运行 DevKit.exe。
 
 ![DevKit 绘画区](docs/art/linked-paint.png)
 
@@ -26,7 +26,7 @@ Windows x64 桌面工具箱。给分层角色补图、绑定骨骼、播放动�
 
 「那我能不能在工作经历里再添一行？」
 
-比如「莉莉娅丝 · 云朵存档馆 · 天空管理员（兼职）」。使用莉莉娅丝无需登记，写工作经历只是个可选的[角色彩蛋](CHARACTER.md)。原创程序代码采用 [MIT](LICENSE)，角色美术单独授权，音乐与语音见[署名说明](app/desktop/design/music/CREDITS.md)。
+使用莉莉娅丝无需登记，写工作经历只是个可选的[角色彩蛋](CHARACTER.md)。原创程序代码采用 [MIT](LICENSE)，角色美术单独授权，音乐与语音见[署名说明](app/desktop/design/music/CREDITS.md)。
 
 ## 从源码构建
 

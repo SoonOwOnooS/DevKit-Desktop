@@ -16,9 +16,9 @@
 <meta property="og:description" content="在 Windows 上从一张分层画稿开始，给角色补图、绑定骨骼、预览动作。">
 <meta property="og:image" content="https://soonowonoos.github.io/DevKit-Desktop/art/linked-paint.png">
 <link rel="icon" type="image/png" href="art/mark.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="preload" as="image" href="art/lilias.webp">
-<script src="main.js?v=2" defer></script>
+<script src="main.js?v=3" defer></script>
 </head>
 <body>
 <!-- Software · product stage · cream / wine / brass · centred navigation · monogram and wordmark · client rig and recordings · word highlight -->
@@ -74,10 +74,10 @@
 <span class="subtitle">莉莉娅丝的桌面助手</span></h1>
 <p class="hero__lead">给角色补几笔，绑上骨骼，看她动起来。<br>忙完了，把她拖到桌面，陪你聊会儿天。</p>
 <div class="btn-row">
-<a class="btn primary" href="https://github.com/SoonOwOnooS/DevKit-Desktop/releases/latest/download/DevKit-Windows-x64.zip"><svg><use href="#win"/></svg>下载 Windows 版<svg class="down"><use href="#down"/></svg></a>
+<a class="btn primary" href="https://github.com/SoonOwOnooS/DevKit-Desktop/releases/latest/download/DevKit-Windows-x64.exe"><svg><use href="#win"/></svg>下载 Windows 版<svg class="down"><use href="#down"/></svg></a>
 <a class="link" href="https://github.com/SoonOwOnooS/DevKit-Desktop/blob/main/PORTABLE.md" id="how">使用说明 <span>↗</span></a>
 </div>
-<p class="facts">v5.3.6.4　·　x64　·　ZIP　·　124.5 MB</p>
+<p class="facts">v5.3.6.4　·　x64　·　EXE　·　下载后双击打开</p>
 </div>
 
 <div class="hero__stage" data-enter-media>
@@ -160,11 +160,11 @@
 <div class="job"><i></i><b>DevKit</b><span>桌面助手</span><em>在职</em></div>
 <div class="job"><i></i><b>某咖啡馆网站</b><span>网页助手</span><em>兼职</em></div>
 <div class="draft">
-<label>项目名<input autocomplete="off" id="company" maxlength="32" placeholder="云朵存档馆"></label>
-<label>职位<input autocomplete="off" id="role" maxlength="24" placeholder="天空管理员"></label>
+<label>项目名<input autocomplete="off" id="company" maxlength="32"></label>
+<label>职位<input autocomplete="off" id="role" maxlength="24"></label>
 </div>
-<output id="entry" for="company role">莉莉娅丝 · 云朵存档馆 · 天空管理员（兼职）</output>
-<div class="copyrow"><button class="btn primary" id="copyButton" type="button"><svg><use href="#copy"/></svg>复制这条经历</button><small role="status" id="note">只在浏览器中生成</small></div>
+<output id="entry" for="company role" aria-live="polite"></output>
+<div class="copyrow"><button class="btn primary" id="copyButton" type="button" disabled><svg><use href="#copy"/></svg>复制这条经历</button><small role="status" id="note">只在浏览器中生成</small></div>
 </article>
 </div>
 </section>
@@ -173,8 +173,9 @@
 <dialog id="install" aria-labelledby="install-title">
 <button type="button" id="close" aria-label="关闭说明">×</button>
 <p class="kicker"><i></i>WINDOWS x64</p><h2 id="install-title">第一次打开 DevKit</h2>
-<ol><li>在 Windows 10 或 11 的 64 位电脑上下载 ZIP，请使用 .NET Framework 4.8。</li><li>把压缩包完整解压到可写的文件夹，打开里面的 <b>DevKit.exe</b>。已附带 Node.js。</li><li>按 <kbd>Ctrl + Shift + P</kbd> 打开绘画区，按 <kbd>Shift + /</kbd> 查看快捷键。主页的「桌宠」可以让莉莉娅丝留在桌面。</li></ol>
-<p>绘画和动画可离线使用。本地 AI 模型、语音引擎和 FFmpeg 需另行配置。便携版未签名。</p>
+<ol><li>在 Windows 10 或 11 的 64 位电脑上下载 <b>DevKit-Windows-x64.exe</b>，需要 .NET Framework 4.8。</li><li>双击下载的文件。首次打开会自动准备程序文件，再次使用时双击同一个文件即可。</li><li>按 <kbd>Ctrl + Shift + P</kbd> 打开绘画区，按 <kbd>Shift + /</kbd> 查看快捷键。主页的「桌宠」可以让莉莉娅丝留在桌面。</li></ol>
+<p>绘画和动画可离线使用。本地 AI 模型、语音引擎和 FFmpeg 需另行配置。程序未签名。</p>
+<a class="link" href="https://github.com/SoonOwOnooS/DevKit-Desktop/releases/latest/download/DevKit-Windows-x64.zip">备用 ZIP 下载（完整解压后打开 DevKit.exe） ↓</a>
 <a class="link" href="https://github.com/SoonOwOnooS/DevKit-Desktop/blob/main/PORTABLE.md">组件与使用说明 ↗</a>
 <a class="link" href="https://github.com/SoonOwOnooS/DevKit-Desktop/releases/latest">版本与 SHA-256 校验 ↗</a>
 </dialog>

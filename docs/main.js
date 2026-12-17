@@ -242,10 +242,12 @@ info.addEventListener('click',e=>{
 })
 
 const entry=$('#entry'),note=$('#note'),stamp=$('.stamp')
-const value=id=>$(id).value.trim()||$(id).placeholder
+const value=id=>$(id).value.trim()
 function compose(){
   stamp.classList.remove('sealed')
-  entry.textContent=['莉莉娅丝',value('#company'),value('#role')+'（兼职）'].join(' · ')
+  const project=value('#company'), role=value('#role')
+  entry.textContent=project && role ? ['莉莉娅丝',project,role].join(' · ') : ''
+  $('#copyButton').disabled=!entry.textContent
   note.textContent='只在浏览器中生成'
 }
 for(const input of document.querySelectorAll('.draft input'))input.addEventListener('input',compose)

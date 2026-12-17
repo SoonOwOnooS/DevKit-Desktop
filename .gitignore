@@ -8,6 +8,10 @@
 !/package.json
 !/package-lock.json
 !/app/
+!/packaging/
+/packaging/*
+!/packaging/Launcher.cs
+!/packaging/build.ps1
 !/tools/
 /app/desktop/node-path.txt
 /app/desktop/bloom-motion.cjs

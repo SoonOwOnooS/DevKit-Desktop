@@ -2,7 +2,9 @@
 
 ## 运行
 
-完整解压后打开 DevKit.exe，不要只取出单个文件。包内的 dk.exe 是命令行入口，RigStudio.exe 用来直接进入同一窗口中的角色工作室。便携包没有代码签名，可用 PowerShell 的 Get-FileHash 对照发布页的 SHA256SUMS.txt 检查文件。
+下载 DevKit-Windows-x64.exe 后直接双击。第一次打开会校验内置压缩包并解压到 `%LOCALAPPDATA%\DevKit-Desktop\5.3.6.4\DevKit`，随后启动 DevKit。以后双击相同的 EXE 即可，无需联网或管理员权限。移除前先备份项目、设置及自行添加的内容，再删除本版本目录和下载的文件。
+
+如果想自己选择存放位置，可以把备用 ZIP 完整解压到可写的文件夹，再打开其中的 DevKit.exe。包内的 dk.exe 是命令行入口，RigStudio.exe 用来直接进入同一窗口中的角色工作室。两个下载包都没有代码签名，可用 PowerShell 的 Get-FileHash 对照发布页的 SHA256SUMS.txt 检查文件。
 
 首次运行可以从「全部工具」固定常用功能。主界面可以进入桌宠和角色问答，小游戏入口在问答内。游戏库从本机已安装的游戏和客户端获取列表。
 
