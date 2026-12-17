@@ -1,0 +1,133 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="#FBF5EF" TextElement.FontFamily="Microsoft YaHei UI" TextElement.FontSize="14" TextElement.Foreground="#4C3036" UseLayoutRounding="True">
+ <Grid.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#DEC8B8"/><Setter Property="Foreground" Value="#59353A"/>
+   <Setter Property="Padding" Value="15,8"/><Setter Property="MinHeight" Value="36"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="False"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="BorderBrush" Value="#C48D5A"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="surface" Property="Opacity" Value=".72"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="surface" Property="Opacity" Value=".52"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox"><Setter Property="FontSize" Value="14"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="9,6"/><Setter Property="BorderBrush" Value="#E4CCBB"/><Setter Property="MinHeight" Value="38"/><Setter Property="Foreground" Value="#4B3434"/></Style>
+  <Style x:Key="small" TargetType="TextBlock"><Setter Property="FontSize" Value="13"/><Setter Property="Foreground" Value="#795F59"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style x:Key="card" TargetType="Border"><Setter Property="Padding" Value="20,17"/><Setter Property="CornerRadius" Value="10"/><Setter Property="Background" Value="White"/><Setter Property="BorderThickness" Value="1"/><Setter Property="BorderBrush" Value="#E8D4C5"/></Style>
+  <Style TargetType="Slider">
+   <Setter Property="Height" Value="23"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+    <Grid Background="Transparent">
+     <Track x:Name="PART_Track">
+      <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Border Background="#A85A58" Height="4" CornerRadius="2"/></Grid></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+      <Track.Thumb><Thumb Width="18" Height="18" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb"><Grid><Ellipse Stroke="#AF7650" StrokeThickness="1" Fill="#FFF8EE"/><Ellipse Margin="4" Fill="#883D49"/></Grid></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+      <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Border Background="#E6D9CA" Height="4" CornerRadius="2"/></Grid></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton>
+     </Track>
+    </Grid>
+   </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="ComboBox">
+  <Setter Property="Foreground" Value="#54393A"/><Setter Property="Background" Value="#FFFDF9"/><Setter Property="BorderBrush" Value="#DAC6B6"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+   <Grid>
+    <ToggleButton Focusable="False" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ClickMode="Press" Cursor="Hand">
+     <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+      <Border Name="Combo" Background="#FFFCF8" BorderBrush="#DAC6B6" BorderThickness="1" CornerRadius="7">
+       <Path Data="M0 0 L5 5 10 0" HorizontalAlignment="Right" Margin="0,0,12,0" StrokeThickness="1.5" Stroke="#80474C" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Combo" Property="BorderBrush" Value="#BD895B"/></Trigger></ControlTemplate.Triggers>
+     </ControlTemplate></ToggleButton.Template>
+    </ToggleButton>
+    <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" IsHitTestVisible="False" VerticalAlignment="Center" Margin="11,0,28,0" TextElement.Foreground="#523B3A"/>
+    <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+     <Border MinWidth="{TemplateBinding ActualWidth}" MaxHeight="296" Padding="5" CornerRadius="6" Background="#FFFFFD" BorderBrush="#D7BFA9" BorderThickness="1">
+      <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+     </Border>
+    </Popup>
+   </Grid>
+   <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".56"/></Trigger></ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+
+</Grid.Resources>
+ <Grid Name="Tools" Visibility="Collapsed">
+ <Grid.ColumnDefinitions><ColumnDefinition Width="192"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+ <DockPanel Background="#FFFEFC"><Border DockPanel.Dock="Top" Name="SideHead" Height="68"><StackPanel Name="SideLogo" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+  <StackPanel DockPanel.Dock="Bottom" Margin="13,0,13,19">
+   <Button Name="AI" Content="本地 AI" BorderBrush="Transparent" Background="#FFF0DE" Foreground="#92494B" Margin="0,0,0,7"/>
+   <Button Name="Studio" Content="角色工作室" Foreground="#635244" BorderBrush="Transparent" Background="#F9ECDC"/>
+   <Button Name="Home" Visibility="Collapsed"/><Button Name="Health" Visibility="Collapsed"/>
+  </StackPanel>
+  <StackPanel Name="Nav" Margin="12,0"/>
+ </DockPanel>
+ <ScrollViewer Name="ToolScroll" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+  <StackPanel Name="ToolBody" Margin="23,20,23,13">
+   <DockPanel>
+    <Button DockPanel.Dock="Right" Name="AssetStudio" Content="在角色工作室打开" Foreground="#84464C" Margin="8,0,0,0" Visibility="Collapsed"/><Button DockPanel.Dock="Right" Name="Examples" Content="查看案例" VerticalAlignment="Center"/>
+    <TextBlock Name="Heading" FontSize="23" Foreground="#60363E" FontWeight="Bold" VerticalAlignment="Center"/>
+   </DockPanel>
+   <TextBlock Name="Intro" Style="{StaticResource small}" Margin="0,6,0,19"/>
+   <Border Style="{StaticResource card}">
+    <StackPanel>
+     <StackPanel Name="Form">
+      <TextBlock Name="Prompt" FontWeight="SemiBold" Margin="0,0,0,8"/>
+      <DockPanel>
+       <Button Name="Browse" DockPanel.Dock="Right" Content="浏览…" Margin="9,0,0,0"/>
+       <TextBox Name="Source" AllowDrop="True" ToolTip="可粘贴或拖入本地路径" />
+      </DockPanel>
+      <DockPanel Name="Options" Margin="0,14,0,0" LastChildFill="False">
+       <TextBlock Name="OptionName" VerticalAlignment="Center" Margin="0,0,16,0"/>
+       <ComboBox Name="Choice" MinWidth="150" VerticalContentAlignment="Center" Height="34" Padding="10,4"/>
+      </DockPanel>
+     </StackPanel>
+     <Grid Name="Motion">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="245"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <Border Background="#FFF8EB" BorderBrush="#E8D8C8" BorderThickness="1" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Top">
+       <Canvas Name="Chart" Width="230" Height="202" Background="Transparent" ClipToBounds="True" />
+      </Border>
+      <StackPanel Grid.Column="1" Margin="4,0,0,0">
+       <ComboBox Name="Preset" Height="32" VerticalContentAlignment="Center" Padding="9,4" />
+       <DockPanel Margin="0,12,0,0"><TextBlock Name="Ms" DockPanel.Dock="Right" Foreground="#96444B"/><TextBlock Text="时长"/></DockPanel>
+       <Slider Name="Duration" Minimum="150" Maximum="2000" Value="700" IsSnapToTickEnabled="True" TickFrequency="10" Margin="0,7,0,0"/>
+       <TextBlock Text="节奏预览" FontSize="12" Margin="0,9,0,3" Foreground="#785E56"/>
+       <Grid Height="18" Name="Track"><Border Background="#F0D9C7" VerticalAlignment="Center" Height="4" Margin="7,0"/><Ellipse Width="14" Height="14" Fill="#8D4244" Name="Marker" HorizontalAlignment="Left"/></Grid>
+       <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
+        <Button Name="Pause" Content="暂停" Padding="12,5"/>
+       </StackPanel>
+      </StackPanel>
+     </Grid>
+     <Border Height="1" Background="#EBDED0" Margin="0,17,0,15"/>
+     <DockPanel>
+      <Button DockPanel.Dock="Right" Name="Go" Content="运行" Background="#7E3E44" BorderBrush="#7E3E44" FontWeight="SemiBold" Foreground="White" MinWidth="106" Margin="14,0,0,0"/>
+      <Button DockPanel.Dock="Right" Name="Change" Content="更改目录" FontSize="13" Padding="10,5"/>
+      <StackPanel Name="TargetInfo" VerticalAlignment="Center" Margin="0,0,9,0">
+       <TextBlock Style="{StaticResource small}" Text="保存到" FontSize="12"/>
+       <TextBlock Name="Output" FontFamily="Microsoft YaHei UI" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+      </StackPanel>
+     </DockPanel>
+    </StackPanel>
+   </Border>
+   <Border Style="{StaticResource card}" Margin="0,15,0,0">
+    <StackPanel>
+     <DockPanel>
+      <Button DockPanel.Dock="Right" Name="Open" Content="打开结果" Padding="10,5" FontSize="13" IsEnabled="False"/>
+      <TextBlock Name="Status" Text="等待运行" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold"/>
+     </DockPanel>
+     <TextBlock Name="Detail" Style="{StaticResource small}" Margin="0,8,0,1" TextWrapping="Wrap"/>
+    </StackPanel>
+   </Border>
+   <Expander Name="More" Header="开发选项" FontSize="13" Foreground="#785E59" IsExpanded="False" Margin="2,18,0,0"><Border Margin="0,9,0,0" Padding="17,13" Background="#20363E" CornerRadius="8">
+    <DockPanel>
+     <Button DockPanel.Dock="Right" Name="CopyCss" Content="复制 CSS" Margin="8,0,0,0" Padding="12,5"/><Button DockPanel.Dock="Right" Name="Copy" Content="复制命令" VerticalAlignment="Center" FontSize="13" Background="#304B53" Foreground="#E5F4F0" BorderBrush="#4B656A" Padding="11,5" Margin="12,0,0,0"/>
+     <StackPanel><TextBlock Text="PowerShell" Foreground="#83DDBB" FontFamily="Consolas" FontSize="13"/>
+     <TextBlock Name="Points" Foreground="#FFD8A4" FontFamily="Consolas" Margin="0,0,0,4"/><TextBlock Name="CommandText" Foreground="#F1FAF7" TextWrapping="Wrap" Margin="0,5,0,0" FontSize="13" FontFamily="Consolas, Microsoft YaHei UI"/></StackPanel>
+    </DockPanel>
+   </Border></Expander>
+  </StackPanel>
+ </ScrollViewer>
+</Grid>
+<Grid Name="Welcome"/>
+</Grid>

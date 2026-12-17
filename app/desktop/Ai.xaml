@@ -1,0 +1,119 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="#FBF7F3" TextElement.FontFamily="Microsoft YaHei UI" TextElement.FontSize="14" TextElement.Foreground="#4C3A40" UseLayoutRounding="True">
+ <Grid.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="8,5"/><Setter Property="Foreground" Value="#805661"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="13"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Name="face" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="3">
+    <Grid><Border Name="wash" Background="Transparent" Margin="-5,-3"/><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="wash" Property="Background" Value="#1C986052"/></Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="wash" Property="Background" Value="#18B5695D"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="wash" Property="Background" Value="#30B5695D"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="face" Property="Opacity" Value=".48"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="0,2"/><Setter Property="FontSize" Value="15"/>
+   <Setter Property="TextBlock.LineHeight" Value="24"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="AcceptsReturn" Value="True"/><Setter Property="VerticalScrollBarVisibility" Value="Auto"/><Setter Property="Foreground" Value="#46333B"/><Setter Property="CaretBrush" Value="#924452"/><Setter Property="SelectionBrush" Value="#BC7477"/>
+  </Style>
+  <Style x:Key="label" TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#653C49"/><Setter Property="FontSize" Value="16"/></Style>
+  <Style x:Key="small" TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Foreground" Value="#866970"/><Setter Property="FontSize" Value="12"/></Style>
+ </Grid.Resources>
+ <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="46"/><RowDefinition Height="*"/><RowDefinition Height="42"/></Grid.RowDefinitions>
+ <Grid Name="AiBand" ClipToBounds="True">
+  <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.2"><GradientStop Color="#462D40"/><GradientStop Color="#814657" Offset=".68"/><GradientStop Color="#573245" Offset="1"/></LinearGradientBrush></Grid.Background>
+  <Canvas HorizontalAlignment="Center" Width="300" IsHitTestVisible="False">
+   <Path Fill="#10FFF2EB" Data="M -60,76 L16,0 H61 L-15,76Z M-8,76 L68,0 H74 L-2,76 Z M126,76 L202,0 H229 L153,76 Z"/>
+   <Path Stroke="#48EDC8B9" Data="M-29,76 L47,0 M119,76 L195,0 M156,76 L232,0 M48,49 H150 L187,12 H255"/>
+   <Path Fill="#9DD6C9" Data="M147,49 L151,45 155,49 151,53 Z M43,49 L46,46 49,49 46,52 Z"/>
+  </Canvas>
+  <Path Fill="#D99B7A" Data="M0,0 H7 V76 H0 Z" HorizontalAlignment="Left"/>
+  <StackPanel Margin="25,0" HorizontalAlignment="Left" Orientation="Horizontal" VerticalAlignment="Center">
+    <StackPanel>
+     <TextBlock Text="L O C A L    /    A I" FontFamily="Segoe UI" FontWeight="SemiBold" Foreground="#E3C2B0" FontSize="10"/>
+     <TextBlock Text="本地 AI" FontWeight="Bold" FontSize="24" Foreground="White"/>
+    </StackPanel>
+  </StackPanel>
+  <StackPanel Name="ModelBar" HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,23,0">
+   <Path Data="M0,4 L4,0 8,4 4,8 Z" Fill="#A0DCD1" VerticalAlignment="Center"/>
+   <TextBlock Text="本机模型" Foreground="#FFF0E3" FontSize="12" Margin="7,0,12,0" VerticalAlignment="Center"/>
+  </StackPanel>
+ </Grid>
+ <Border Grid.Row="1" Background="#FFFCF9" BorderThickness="0,0,0,1" BorderBrush="#E6D5CB">
+  <UniformGrid Name="Modes" Columns="6" Margin="16,0"/>
+ </Border>
+ <Border Name="DraftArea" Grid.Row="2" Background="#FFFFFE" BorderBrush="#DDC8BF" BorderThickness="1" Margin="22,18,22,0" MaxWidth="1400">
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Grid Margin="17,12,17,13">
+    <Grid.RowDefinitions><RowDefinition Height="34"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="46"/></Grid.RowDefinitions>
+    <DockPanel>
+     <Button Name="Import" Content="导入" DockPanel.Dock="Right" ToolTip="导入 UTF-8 文本"/>
+     <Button Name="Paste" Content="粘贴" DockPanel.Dock="Right"/>
+     <Button Name="Example" Content="示例" DockPanel.Dock="Right"/>
+     <TextBlock Name="Hint" Style="{StaticResource label}"/>
+    </DockPanel>
+    <Grid Grid.Row="1" Margin="0,12,0,6">
+     <TextBox Name="Prompt" AutomationProperties.Name="原文" ToolTip="Ctrl + Enter 开始"/>
+     <TextBlock Name="Placeholder" Margin="2,4,4,0" Foreground="#947C80" IsHitTestVisible="False" TextWrapping="Wrap" LineHeight="24"/>
+    </Grid>
+    <Grid Grid.Row="2" Name="ReplyNote" Margin="0,0,0,9" Background="#FBF6F2">
+     <TextBox Name="Intent" AcceptsReturn="False" FontSize="13" MaxLength="260" Margin="8,3" MaxHeight="58" AutomationProperties.Name="希望怎样回复"/>
+     <TextBlock Name="IntentHint" Margin="10,0" Text="想怎么回？例如，婉拒并改约周末" VerticalAlignment="Center" Foreground="#917B79" FontSize="13" IsHitTestVisible="False"/>
+    </Grid>
+    <DockPanel Grid.Row="3" LastChildFill="False">
+     <Button Name="Run" DockPanel.Dock="Right" Background="#814454" Foreground="White" FontWeight="SemiBold" MinWidth="84" Padding="12,9" VerticalAlignment="Center" ToolTip="Ctrl + Enter"/>
+     <StackPanel Name="ToneLine" Orientation="Horizontal" VerticalAlignment="Center">
+      <TextBlock Text="语气" Style="{StaticResource small}" Margin="0,0,8,0"/>
+      <ComboBox Name="Tone" Height="31" Width="97" FontSize="13"/>
+     </StackPanel>
+     <StackPanel Name="Languages" Orientation="Horizontal" VerticalAlignment="Center">
+      <ComboBox Name="FromLang" Height="32" Width="94" FontSize="12" ToolTip="原文语言"/>
+      <Button Name="Swap" Content="⇄" FontSize="17" Padding="5,2" ToolTip="互换语言和译文"/>
+      <ComboBox Name="ToLang" Height="32" Width="90" FontSize="12" ToolTip="目标语言"/>
+     </StackPanel>
+     <TextBlock Name="Shortcut" Text="Ctrl + Enter" Style="{StaticResource small}" FontFamily="Consolas"/>
+    </DockPanel>
+   </Grid>
+   <Grid Grid.Column="1" Background="#FFFBF7" ClipToBounds="True">
+    <Path HorizontalAlignment="Right" VerticalAlignment="Top" Fill="#C08C73" Data="M0,0 H28 L14,14 Z" Margin="0,0,-14,0"/>
+    <Grid Margin="19,12,17,13">
+     <Grid.RowDefinitions><RowDefinition Height="34"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <DockPanel>
+      <Button Name="Copy" DockPanel.Dock="Right" Content="复制" Background="#F3E5E0" Padding="14,5" VerticalAlignment="Center"/>
+      <TextBlock Name="AnswerTitle" Style="{StaticResource label}"/>
+     </DockPanel>
+     <Grid Name="OutputArea" Grid.Row="1" Margin="0,12,0,6">
+      <TextBox Name="Result" AutomationProperties.Name="结果" IsReadOnly="True" IsUndoEnabled="False"/>
+      <StackPanel Name="Waiting" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False">
+       <Canvas Name="Letter" Width="152" Height="94">
+        <Ellipse Canvas.Left="39" Canvas.Top="5" Width="76" Height="76" Fill="#F5E9E2"/>
+        <Ellipse Canvas.Left="33" Width="88" Height="88" Stroke="#EBCDC4" StrokeDashArray="2 5"/>
+        <Path Stroke="#C59A8C" Data="M8,64 H35 M118,24 H146 M1,68 H19 M50,82 H87 L116,53 H133"/>
+        <Path Fill="#B77176" Data="M44,47 L112,19 86,70 71,54 Z"/>
+        <Path Fill="#854C60" Data="M71,54 L112,19 64,51 63,68 Z"/>
+        <Path Stroke="#FFF8EE" Data="M46,47 L64,51 112,19 M71,54 L112,19" StrokeThickness="1.3"/>
+        <Path Fill="#C7946D" Data="M37,22 L42,21 43,15 45,21 50,22 45,23 43,29 42,23 Z M120,61 L124,65 120,69 116,65 Z"/>
+        <Path Fill="#79A6A2" Data="M132,24 L135,21 138,24 135,27 Z M22,64 L25,61 28,64 25,67 Z"/>
+       </Canvas>
+       <TextBlock Name="Empty" TextAlignment="Center" Foreground="#886D70" FontSize="13" Margin="0,10,0,0"/>
+      </StackPanel>
+     </Grid>
+     <StackPanel Name="OutputActions" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Height="46">
+      <Button Name="Reuse" Content="用作原文" VerticalAlignment="Center"/>
+      <Button Name="Speak" Content="日语朗读" VerticalAlignment="Center"/>
+      <Button Name="Export" Content="另存为" VerticalAlignment="Center"/>
+     </StackPanel>
+    </Grid>
+   </Grid>
+   <Border Grid.Column="1" BorderBrush="#E3D0C8" BorderThickness="1,0,0,0" IsHitTestVisible="False"/>
+   <Path Grid.ColumnSpan="2" Data="M0,9 L9,0 18,9 9,18 Z" Fill="#FFFCF9" Stroke="#DCC3B7" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+   <Path Grid.ColumnSpan="2" Data="M0,4 L4,0 8,4 4,8 Z" Fill="#AF6D6B" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+  </Grid>
+ </Border>
+ <DockPanel Grid.Row="3" Margin="23,0" MaxWidth="1400">
+  <TextBlock Name="Counter" DockPanel.Dock="Right" Style="{StaticResource small}" FontFamily="Consolas" Margin="18,0,0,0"/>
+  <Path Fill="#AF7273" Data="M0,7 L4,0 H7 L3,7 Z M6,7 L10,0 H13 L9,7 Z" Margin="0,0,9,0" VerticalAlignment="Center"/>
+  <TextBlock Name="Status" Style="{StaticResource small}" TextTrimming="CharacterEllipsis"/>
+ </DockPanel>
+</Grid>

@@ -1,0 +1,19 @@
+{
+  "operations": [
+    {
+      "kind": "bind",
+      "layer": 1,
+      "chain": 0
+    },
+    {
+      "kind": "joint",
+      "chain": 0,
+      "joint": 2,
+      "pose": 100,
+      "dx": 45,
+      "dy": -5
+    }
+  ],
+  "pose": 100,
+  "sheet": true
+}

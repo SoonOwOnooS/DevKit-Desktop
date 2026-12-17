@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.psd binary
+*.mp4 binary
+*.wav binary
+
+*.bin binary
+*.cards binary
+*.mp3 binary
+*.lip binary
+*.woff2 binary

@@ -1,0 +1,682 @@
+[
+  {
+    "key": "back",
+    "x": 650,
+    "y": 153,
+    "w": 722,
+    "h": 1148,
+    "nx": 9,
+    "ny": 24,
+    "file": "layers/back.png"
+  },
+  {
+    "key": "flowL",
+    "x": 529,
+    "y": 237,
+    "w": 430,
+    "h": 1054,
+    "nx": 10,
+    "ny": 30,
+    "file": "layers/flowL.png"
+  },
+  {
+    "key": "flowR",
+    "x": 1086,
+    "y": 242,
+    "w": 423,
+    "h": 1049,
+    "nx": 10,
+    "ny": 30,
+    "file": "layers/flowR.png"
+  },
+  {
+    "key": "backSh",
+    "x": 631,
+    "y": 162,
+    "w": 814,
+    "h": 1137,
+    "nx": 7,
+    "ny": 15,
+    "file": "layers/backSh.png"
+  },
+  {
+    "key": "legs",
+    "x": 870,
+    "y": 2315,
+    "w": 346,
+    "h": 731,
+    "nx": 1,
+    "ny": 4,
+    "file": "layers/legs.png"
+  },
+  {
+    "type": "lining",
+    "s": 0,
+    "x": 659,
+    "y": 640,
+    "w": 762,
+    "h": 628,
+    "key": "mantle",
+    "file": "layers/mantle.png"
+  },
+  {
+    "key": "waistBack",
+    "x": 878,
+    "y": 1094,
+    "w": 321,
+    "h": 32,
+    "nx": 19,
+    "ny": 5,
+    "file": "layers/waistBack.png"
+  },
+  {
+    "key": "beltBack",
+    "x": 872,
+    "y": 1110,
+    "w": 335,
+    "h": 77,
+    "nx": 19,
+    "ny": 8,
+    "file": "layers/beltBack.png"
+  },
+  {
+    "key": "neckBack",
+    "x": 953,
+    "y": 600,
+    "w": 161,
+    "h": 37,
+    "nx": 12,
+    "ny": 4,
+    "file": "layers/neckBack.png"
+  },
+  {
+    "key": "neck",
+    "x": 973,
+    "y": 500,
+    "w": 114,
+    "h": 171,
+    "nx": 6,
+    "ny": 7,
+    "file": "layers/neck.png"
+  },
+  {
+    "key": "blouse",
+    "x": 845,
+    "y": 696,
+    "w": 378,
+    "h": 456,
+    "nx": 18,
+    "ny": 20,
+    "file": "layers/blouse.png"
+  },
+  {
+    "key": "blouseSh",
+    "x": 845,
+    "y": 696,
+    "w": 377,
+    "h": 445,
+    "nx": 18,
+    "ny": 20,
+    "file": "layers/blouseSh.png"
+  },
+  {
+    "key": "skirt",
+    "x": 466,
+    "y": 1094,
+    "w": 1088,
+    "h": 1410,
+    "nx": 26,
+    "ny": 40,
+    "file": "layers/skirt.png"
+  },
+  {
+    "key": "pleat",
+    "x": 1160,
+    "y": 1624,
+    "w": 209,
+    "h": 882,
+    "nx": 10,
+    "ny": 28,
+    "file": "layers/pleat.png"
+  },
+  {
+    "key": "overdress",
+    "x": 466,
+    "y": 1094,
+    "w": 802,
+    "h": 1396,
+    "nx": 22,
+    "ny": 40,
+    "file": "layers/overdress.png"
+  },
+  {
+    "key": "clasp",
+    "x": 1239,
+    "y": 1541,
+    "w": 100,
+    "h": 82,
+    "nx": 5,
+    "ny": 5,
+    "file": "layers/clasp.png"
+  },
+  {
+    "key": "waist",
+    "x": 877,
+    "y": 1094,
+    "w": 322,
+    "h": 103,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/waist.png"
+  },
+  {
+    "key": "timeSh",
+    "x": 952,
+    "y": 1172,
+    "w": 129,
+    "h": 160,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/timeSh.png"
+  },
+  {
+    "key": "belt",
+    "x": 872,
+    "y": 1110,
+    "w": 335,
+    "h": 77,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/belt.png"
+  },
+  {
+    "key": "time",
+    "x": 958,
+    "y": 1172,
+    "w": 101,
+    "h": 138,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/time.png"
+  },
+  {
+    "key": "braidShade",
+    "x": 881,
+    "y": 1097,
+    "w": 321,
+    "h": 65,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/braidShade.png"
+  },
+  {
+    "type": "topBack",
+    "s": 1,
+    "x": 668,
+    "y": 773,
+    "w": 231,
+    "h": 536,
+    "key": "underL",
+    "file": "layers/underL.png"
+  },
+  {
+    "type": "topBack",
+    "s": -1,
+    "x": 1173,
+    "y": 778,
+    "w": 256,
+    "h": 554,
+    "key": "underR",
+    "file": "layers/underR.png"
+  },
+  {
+    "type": "back",
+    "s": 1,
+    "x": 588,
+    "y": 1173,
+    "w": 351,
+    "h": 404,
+    "key": "insideL",
+    "file": "layers/insideL.png"
+  },
+  {
+    "type": "back",
+    "s": -1,
+    "x": 1134,
+    "y": 1170,
+    "w": 356,
+    "h": 397,
+    "key": "insideR",
+    "file": "layers/insideR.png"
+  },
+  {
+    "type": "frillBack",
+    "s": 1,
+    "x": 588,
+    "y": 1173,
+    "w": 351,
+    "h": 404,
+    "key": "frillBackL",
+    "file": "layers/frillBackL.png"
+  },
+  {
+    "type": "frillBack",
+    "s": -1,
+    "x": 1134,
+    "y": 1170,
+    "w": 356,
+    "h": 397,
+    "key": "frillBackR",
+    "file": "layers/frillBackR.png"
+  },
+  {
+    "type": "arm",
+    "s": 1,
+    "x": 745,
+    "y": 776,
+    "w": 166,
+    "h": 449,
+    "key": "armL",
+    "file": "layers/armL.png"
+  },
+  {
+    "type": "arm",
+    "s": -1,
+    "x": 1164,
+    "y": 778,
+    "w": 152,
+    "h": 452,
+    "key": "armR",
+    "file": "layers/armR.png"
+  },
+  {
+    "type": "fore",
+    "s": 1,
+    "x": 712,
+    "y": 1128,
+    "w": 134,
+    "h": 376,
+    "key": "forearmL",
+    "file": "layers/forearmL.png"
+  },
+  {
+    "type": "fore",
+    "s": -1,
+    "x": 1215,
+    "y": 1133,
+    "w": 137,
+    "h": 373,
+    "key": "forearmR",
+    "file": "layers/forearmR.png"
+  },
+  {
+    "type": "hand",
+    "s": -1,
+    "x": 1273,
+    "y": 1419,
+    "w": 121,
+    "h": 283,
+    "key": "palmR",
+    "file": "layers/palmR.png"
+  },
+  {
+    "type": "hand",
+    "s": 1,
+    "x": 689,
+    "y": 1422,
+    "w": 111,
+    "h": 270,
+    "key": "palmL",
+    "file": "layers/palmL.png"
+  },
+  {
+    "type": "cuff",
+    "s": 1,
+    "x": 588,
+    "y": 1173,
+    "w": 351,
+    "h": 404,
+    "key": "dropL",
+    "file": "layers/dropL.png"
+  },
+  {
+    "type": "cuff",
+    "s": -1,
+    "x": 1134,
+    "y": 1170,
+    "w": 356,
+    "h": 397,
+    "key": "dropR",
+    "file": "layers/dropR.png"
+  },
+  {
+    "type": "frill",
+    "s": 1,
+    "x": 588,
+    "y": 1173,
+    "w": 351,
+    "h": 404,
+    "key": "frillL",
+    "file": "layers/frillL.png"
+  },
+  {
+    "type": "frill",
+    "s": -1,
+    "x": 1134,
+    "y": 1170,
+    "w": 356,
+    "h": 397,
+    "key": "frillR",
+    "file": "layers/frillR.png"
+  },
+  {
+    "type": "top",
+    "s": 1,
+    "x": 655,
+    "y": 766,
+    "w": 256,
+    "h": 535,
+    "key": "upperL",
+    "file": "layers/upperL.png"
+  },
+  {
+    "type": "top",
+    "s": -1,
+    "x": 1163,
+    "y": 768,
+    "w": 277,
+    "h": 561,
+    "key": "upperR",
+    "file": "layers/upperR.png"
+  },
+  {
+    "type": "cape",
+    "s": 0,
+    "x": 659,
+    "y": 632,
+    "w": 762,
+    "h": 592,
+    "key": "cape",
+    "file": "layers/cape.png"
+  },
+  {
+    "key": "collar",
+    "x": 939,
+    "y": 600,
+    "w": 192,
+    "h": 179,
+    "nx": 3,
+    "ny": 5,
+    "file": "layers/collar.png"
+  },
+  {
+    "key": "plaitLs",
+    "x": 853,
+    "y": 612,
+    "w": 106,
+    "h": 514,
+    "nx": 3,
+    "ny": 16,
+    "file": "layers/plaitLs.png"
+  },
+  {
+    "key": "plaitRs",
+    "x": 1095,
+    "y": 607,
+    "w": 128,
+    "h": 519,
+    "nx": 3,
+    "ny": 16,
+    "file": "layers/plaitRs.png"
+  },
+  {
+    "key": "tagSh",
+    "x": 957,
+    "y": 739,
+    "w": 151,
+    "h": 220,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/tagSh.png"
+  },
+  {
+    "key": "tag",
+    "x": 975,
+    "y": 749,
+    "w": 111,
+    "h": 181,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/tag.png"
+  },
+  {
+    "key": "plaitL",
+    "x": 871,
+    "y": 462,
+    "w": 83,
+    "h": 684,
+    "nx": 5,
+    "ny": 35,
+    "file": "layers/plaitL.png"
+  },
+  {
+    "key": "plaitR",
+    "x": 1095,
+    "y": 462,
+    "w": 107,
+    "h": 684,
+    "nx": 5,
+    "ny": 35,
+    "file": "layers/plaitR.png"
+  },
+  {
+    "key": "face",
+    "x": 839,
+    "y": 183,
+    "w": 359,
+    "h": 430,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/face.png"
+  },
+  {
+    "key": "speak",
+    "x": 1004,
+    "y": 551,
+    "w": 38,
+    "h": 11,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/speak.png"
+  },
+  {
+    "key": "rest",
+    "x": 994,
+    "y": 541,
+    "w": 55,
+    "h": 32,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/rest.png"
+  },
+  {
+    "key": "eyeL",
+    "x": 850,
+    "y": 392,
+    "w": 138,
+    "h": 108,
+    "nx": 10,
+    "ny": 8,
+    "file": "layers/eyeL.png"
+  },
+  {
+    "key": "eyeR",
+    "x": 924,
+    "y": 392,
+    "w": 238,
+    "h": 95,
+    "nx": 16,
+    "ny": 8,
+    "file": "layers/eyeR.png"
+  },
+  {
+    "key": "cap",
+    "x": 762,
+    "y": 155,
+    "w": 444,
+    "h": 350,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/cap.png"
+  },
+  {
+    "key": "fshadow",
+    "x": 838,
+    "y": 201,
+    "w": 359,
+    "h": 365,
+    "nx": 5,
+    "ny": 12,
+    "file": "layers/fshadow.png"
+  },
+  {
+    "key": "frR",
+    "x": 992,
+    "y": 199,
+    "w": 231,
+    "h": 355,
+    "nx": 6,
+    "ny": 20,
+    "file": "layers/frR.png"
+  },
+  {
+    "key": "frL",
+    "x": 839,
+    "y": 204,
+    "w": 145,
+    "h": 258,
+    "nx": 6,
+    "ny": 17,
+    "file": "layers/frL.png"
+  },
+  {
+    "key": "bowSh",
+    "x": 1085,
+    "y": 112,
+    "w": 219,
+    "h": 398,
+    "nx": 4,
+    "ny": 18,
+    "file": "layers/bowSh.png"
+  },
+  {
+    "key": "rootSh",
+    "x": 739,
+    "y": 207,
+    "w": 286,
+    "h": 162,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/rootSh.png"
+  },
+  {
+    "key": "lashL",
+    "x": 849,
+    "y": 451,
+    "w": 130,
+    "h": 24,
+    "nx": 16,
+    "ny": 1,
+    "file": "layers/lashL.png"
+  },
+  {
+    "key": "lashR",
+    "x": 1047,
+    "y": 437,
+    "w": 130,
+    "h": 29,
+    "nx": 16,
+    "ny": 1,
+    "file": "layers/lashR.png"
+  },
+  {
+    "key": "hat",
+    "x": 695,
+    "y": 22,
+    "w": 620,
+    "h": 307,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/hat.png"
+  },
+  {
+    "key": "ribbonR",
+    "x": 1194,
+    "y": 304,
+    "w": 97,
+    "h": 208,
+    "nx": 5,
+    "ny": 18,
+    "file": "layers/ribbonR.png"
+  },
+  {
+    "key": "ribbonL",
+    "x": 1147,
+    "y": 302,
+    "w": 72,
+    "h": 210,
+    "nx": 5,
+    "ny": 18,
+    "file": "layers/ribbonL.png"
+  },
+  {
+    "key": "knot",
+    "x": 1108,
+    "y": 260,
+    "w": 185,
+    "h": 97,
+    "nx": 10,
+    "ny": 4,
+    "file": "layers/knot.png"
+  },
+  {
+    "key": "brows",
+    "x": 872,
+    "y": 390,
+    "w": 258,
+    "h": 26,
+    "nx": 1,
+    "ny": 1,
+    "file": "layers/brows.png"
+  },
+  {
+    "key": "frC",
+    "x": 862,
+    "y": 187,
+    "w": 221,
+    "h": 287,
+    "nx": 6,
+    "ny": 18,
+    "file": "layers/frC.png"
+  },
+  {
+    "key": "frOuter",
+    "x": 682,
+    "y": 178,
+    "w": 291,
+    "h": 371,
+    "nx": 9,
+    "ny": 24,
+    "file": "layers/frOuter.png"
+  },
+  {
+    "key": "frSide",
+    "x": 969,
+    "y": 183,
+    "w": 164,
+    "h": 239,
+    "nx": 6,
+    "ny": 16,
+    "file": "layers/frSide.png"
+  }
+]

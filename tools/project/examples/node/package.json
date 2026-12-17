@@ -1,0 +1,1 @@
+{"name":"local-tool","private":true,"scripts":{"start":"node index.cjs","test":"node test.cjs"}}

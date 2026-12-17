@@ -1,0 +1,21 @@
+{
+  "name": "local-devkit",
+  "version": "5.3.6-4",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "ag-psd": "34.2.6",
+    "playwright-core": "1.66.0"
+  },
+  "scripts": {
+    "start": "DevKit.exe",
+    "build": "node app/desktop/build.cjs",
+    "check": "node app/cli.cjs doctor --json",
+    "test": "node app/test.cjs && node app/rig-test.cjs",
+    "studio": "RigStudio.exe",
+    "ai": "DevKit.exe --ai",
+    "quick": "DevKit.exe --quick",
+    "design": "node app/desktop/design.cjs"
+  }
+}

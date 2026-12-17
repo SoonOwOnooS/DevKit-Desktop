@@ -1,0 +1,372 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="#FBF5F1" TextElement.FontFamily="Microsoft YaHei UI" TextElement.FontSize="13" TextElement.Foreground="#4A3335" UseLayoutRounding="True">
+ <Grid.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Background" Value="#FFFFFF"/><Setter Property="BorderBrush" Value="#DFCABB"/><Setter Property="Foreground" Value="#503638"/><Setter Property="MinHeight" Value="33"/><Setter Property="Padding" Value="11,6"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Name="bb" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bb" Property="BorderBrush" Value="#C48D5A"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="bb" Property="Opacity" Value=".75"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bb" Property="Opacity" Value=".48"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#7E3E44"/><Setter Property="BorderBrush" Value="#7E3E44"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style x:Key="heading" TargetType="TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="14"/></Style>
+  <Style x:Key="note" TargetType="TextBlock"><Setter Property="Foreground" Value="#775E57"/><Setter Property="FontSize" Value="12"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style TargetType="CheckBox"><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Cursor" Value="Hand"/></Style>
+  <Style TargetType="TreeViewItem">
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TreeViewItem">
+    <StackPanel>
+     <Border Name="entry" CornerRadius="5" Padding="1,1" Background="Transparent" BorderThickness="1" BorderBrush="Transparent" Margin="1">
+      <DockPanel>
+       <ToggleButton Name="exp" IsChecked="{Binding IsExpanded,RelativeSource={RelativeSource TemplatedParent}}" Focusable="False" Width="16" Cursor="Hand">
+        <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+         <Border Background="Transparent"><Path Name="arrow" RenderTransformOrigin=".5,.5" Data="M 0 0 L 4 4 L 0 8" Stroke="#805654" StrokeThickness="1.4" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+         <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="arrow" Property="RenderTransform"><Setter.Value><RotateTransform Angle="90"/></Setter.Value></Setter></Trigger></ControlTemplate.Triggers>
+        </ControlTemplate></ToggleButton.Template>
+       </ToggleButton>
+       <ContentPresenter Name="PART_Header" ContentSource="Header" Margin="2,0,2,0" VerticalAlignment="Center" Cursor="Hand"/>
+      </DockPanel>
+     </Border>
+     <ItemsPresenter Name="ItemsHost" Margin="10,0,0,0"/>
+    </StackPanel>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsExpanded" Value="False"><Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed"/></Trigger>
+     <Trigger Property="HasItems" Value="False"><Setter TargetName="exp" Property="Visibility" Value="Collapsed"/></Trigger>
+     <Trigger SourceName="entry" Property="IsMouseOver" Value="True"><Setter TargetName="entry" Property="Background" Value="#FCF1EB"/></Trigger>
+     <Trigger Property="IsSelected" Value="True"><Setter TargetName="entry" Property="Background" Value="#FADAC9"/><Setter TargetName="entry" Property="BorderBrush" Value="#B95A4B"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="PickPart" TargetType="Button">
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="Transparent" Cursor="Hand"><ContentPresenter VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter>
+  </Style>
+
+  <Style TargetType="ListBoxItem">
+   <Setter Property="Foreground" Value="#51393A"/><Setter Property="Padding" Value="8,6"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border Name="row" CornerRadius="5" Padding="{TemplateBinding Padding}" Background="Transparent"><ContentPresenter/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="#FFFAEF"/></Trigger>
+     <Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="#FADAC9"/><Setter Property="Foreground" Value="#7D3F37"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+    </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Slider">
+   <Setter Property="Height" Value="23"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+    <Grid Background="Transparent">
+     <Track x:Name="PART_Track">
+      <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Border Background="#A85A58" Height="4" CornerRadius="2"/></Grid></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+      <Track.Thumb><Thumb Width="18" Height="18" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb"><Grid><Ellipse Stroke="#AF7650" StrokeThickness="1" Fill="#FFF8EE"/><Ellipse Margin="4" Fill="#883D49"/></Grid></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+      <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Border Background="#E6D9CA" Height="4" CornerRadius="2"/></Grid></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton>
+     </Track>
+    </Grid>
+   </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="ComboBox">
+  <Setter Property="Foreground" Value="#54393A"/><Setter Property="Background" Value="#FFFDF9"/><Setter Property="BorderBrush" Value="#DAC6B6"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+   <Grid>
+    <ToggleButton Focusable="False" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ClickMode="Press" Cursor="Hand">
+     <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+      <Border Name="Combo" Background="#FFFCF8" BorderBrush="#DAC6B6" BorderThickness="1" CornerRadius="7">
+       <Path Data="M0 0 L5 5 10 0" HorizontalAlignment="Right" Margin="0,0,12,0" StrokeThickness="1.5" Stroke="#80474C" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Combo" Property="BorderBrush" Value="#BD895B"/></Trigger></ControlTemplate.Triggers>
+     </ControlTemplate></ToggleButton.Template>
+    </ToggleButton>
+    <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" IsHitTestVisible="False" VerticalAlignment="Center" Margin="11,0,28,0" TextElement.Foreground="#523B3A"/>
+    <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+     <Border MinWidth="{TemplateBinding ActualWidth}" MaxHeight="296" Padding="5" CornerRadius="6" Background="#FFFFFD" BorderBrush="#D7BFA9" BorderThickness="1">
+      <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+     </Border>
+    </Popup>
+   </Grid>
+   <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".56"/></Trigger></ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+
+  <Style x:Key="PartCheck" TargetType="CheckBox">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+    <Grid Background="Transparent" MinHeight="42">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <Border Name="Box" Width="15" Height="15" Background="White" BorderBrush="#CDB0A0" BorderThickness="1" CornerRadius="4">
+      <Path Name="Tick" Stroke="White" StrokeThickness="1.7" StrokeLineJoin="Round" Data="M 1,5 L 4,8 L 10,1" Width="11" Height="10" Visibility="Collapsed"/>
+     </Border>
+     <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+    </Grid>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Box" Property="Background" Value="#8A4853"/><Setter TargetName="Box" Property="BorderBrush" Value="#8A4853"/><Setter TargetName="Tick" Property="Visibility" Value="Visible"/></Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#A75D2C"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#C88135"/><Setter TargetName="Box" Property="BorderThickness" Value="2"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+
+</Grid.Resources>
+ <Grid.RowDefinitions><RowDefinition Height="60"/><RowDefinition/><RowDefinition Height="64"/><RowDefinition Height="31"/></Grid.RowDefinitions>
+ <DockPanel Name="StudioBar" Panel.ZIndex="20" Background="#60333A">
+  <StackPanel Orientation="Horizontal" Margin="18,0" VerticalAlignment="Center">
+   <TextBlock Text="角色工作室" FontWeight="SemiBold" FontSize="21" VerticalAlignment="Center" Foreground="White"/>
+  </StackPanel>
+  <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="0,0,16,0" VerticalAlignment="Center">
+   <StackPanel Name="EditFiles" Orientation="Horizontal">
+   <Button Name="Open" Content="打开文件" Background="#61434D" BorderBrush="#BD9481" Foreground="White"/>
+   <Button Name="Example" Content="案例  ▾" Margin="7,0,0,0" Background="#61434D" BorderBrush="#BD9481" Foreground="White"/>
+   </StackPanel>
+   <StackPanel Name="RunBar" Orientation="Horizontal" Visibility="Collapsed">
+    <CheckBox Name="Idle" Content="轻微待机" Foreground="White" VerticalAlignment="Center" Margin="0,0,14,0"/>
+    <Button Name="Loop" Content="往返" Background="#61434D" BorderBrush="#BD9481" Foreground="White" Margin="0,0,7,0"/>
+    <Button Name="Rate" Content="1×" Width="58" ToolTip="切换播放速度" Background="#61434D" BorderBrush="#BD9481" Foreground="White"/>
+   </StackPanel>
+   <StackPanel Name="SaveBar" Orientation="Horizontal" Margin="12,0,0,0" IsEnabled="False">
+    <Button Name="Run" Content="▶  运行" MinWidth="76" ToolTip="运行当前工程  ·  F5" Background="#FFDFAC" BorderBrush="#FFDFAC" Foreground="#583032" FontWeight="SemiBold"/>
+    <Button Name="Export" Margin="10,0,0,0" Content="导出 PNG" Background="#61434D" BorderBrush="#BD9481" Foreground="White"/>
+
+    <Button Name="Save" Content="另存工程" Margin="7,0,0,0" Background="#61434D" BorderBrush="#BD9481" Foreground="White"/>
+   </StackPanel>
+  </StackPanel>
+  <Grid Margin="4,0,10,0">
+   <DockPanel Name="ClipBar" Visibility="Collapsed" VerticalAlignment="Center" MaxWidth="304">
+    <Button Name="ClipOptions" DockPanel.Dock="Right" Content="管理" Padding="8,4" Margin="5,0,0,0" Background="#76505A" Foreground="White" BorderBrush="#A67C7B"/>
+    <ComboBox Name="Clips" Height="32" Padding="8,3" VerticalContentAlignment="Center" ToolTip="切换动作。图层和绑定在所有动作中共享。"/>
+   </DockPanel>
+   <Popup Name="ClipEditor" PlacementTarget="{Binding ElementName=ClipOptions}" StaysOpen="False" AllowsTransparency="True" Placement="Bottom" VerticalOffset="5">
+    <Border Background="#FFFCFA" Padding="15" CornerRadius="10" BorderBrush="#DEC5BA" BorderThickness="1" Width="247">
+     <StackPanel>
+      <TextBlock Text="当前动作" Style="{StaticResource heading}" Foreground="#753B45"/>
+      <TextBox Name="ClipName" Margin="0,8,0,11" Height="31" BorderBrush="#DFC7B9" MaxLength="24" Padding="6,0" VerticalContentAlignment="Center"/>
+      <DockPanel><TextBlock Name="ClipSeconds" DockPanel.Dock="Right" Foreground="#8C4748" FontWeight="SemiBold"/><TextBlock Text="单程时长"/></DockPanel>
+      <Slider Name="ClipDuration" Minimum="0.4" Maximum="12" TickFrequency="0.1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" Margin="0,7,0,8"/>
+      <Button Name="ApplyClip" Style="{StaticResource primary}" Content="应用名称和时长"/>
+      <Border Background="#EDDCD3" Height="1" Margin="0,13"/>
+      <UniformGrid Columns="2"><Button Name="AddClip" Content="＋ 空白动作" Padding="2,5" Margin="0,0,3,0"/><Button Name="CopyClip" Content="复制当前" Padding="2,5" Margin="3,0,0,0"/></UniformGrid>
+      <Button Name="RemoveClip" Content="移除当前动作" Margin="0,7,0,0" Foreground="#964554"/>
+      <TextBlock Style="{StaticResource note}" Margin="0,9,0,0" Text="共用图层和骨架，各自动效和关键帧独立。移除后可以撤销。"/>
+     </StackPanel>
+    </Border>
+   </Popup>
+   <TextBlock Name="File" Text="未打开工程" Foreground="#F0DAD2" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="5,0,12,0"/>
+  </Grid>
+ </DockPanel>
+ <Grid Grid.Row="1" Name="Body">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="21*" MinWidth="166" MaxWidth="206"/><ColumnDefinition Width="55*"/><ColumnDefinition Width="24*" MinWidth="194" MaxWidth="223"/></Grid.ColumnDefinitions>
+  <Grid Background="White" Name="Left" Panel.ZIndex="16" IsEnabled="False">
+   <DockPanel Name="EffectsPane" Visibility="Collapsed">
+    <StackPanel DockPanel.Dock="Top" Margin="13,13,8,7">
+     <TextBlock Text="动效部件" Style="{StaticResource heading}" Foreground="#753B45"/>
+     <UniformGrid Name="FxSets" Columns="2" Margin="0,6,0,1">
+      <Button Name="FxPresets" Content="预设" Padding="2,5" Margin="0,0,2,0"/>
+      <Button Name="FxLayers" Content="图层" Padding="2,5" Margin="2,0,0,0"/>
+     </UniformGrid>
+     <TextBlock Name="FxSection" Text="按画面左右区分" Style="{StaticResource note}" Margin="0,3,0,0"/>
+    </StackPanel>
+    <ListBox Name="EffectParts" Padding="6,0" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+   </DockPanel>
+   <DockPanel Name="LayersPane">
+   <DockPanel DockPanel.Dock="Top" Margin="16,18,13,12"><TextBlock Name="Count" DockPanel.Dock="Right" Style="{StaticResource note}"/><TextBlock Text="图层" Foreground="#753B45" Style="{StaticResource heading}"/></DockPanel>
+   <StackPanel DockPanel.Dock="Bottom" Margin="14,11,14,14">
+    <StackPanel Orientation="Horizontal"><CheckBox Name="Visible" Content="显示" IsChecked="True"/><CheckBox Name="Solo" Margin="19,0,0,0" Content="单看本层"/></StackPanel>
+   </StackPanel>
+   <ListBox Name="Layers" BorderThickness="0" Padding="7,0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+  </DockPanel>
+   <DockPanel Name="BindingsPane" Visibility="Collapsed">
+    <StackPanel DockPanel.Dock="Top" Margin="15,17,12,10">
+     <TextBlock Text="绑定关系" Foreground="#753B45" Style="{StaticResource heading}"/>
+     <TextBlock Name="BindCount" Style="{StaticResource note}" Margin="0,5,0,0"/>
+    </StackPanel>
+    <Border DockPanel.Dock="Bottom" Background="#FFFAF6" Padding="12,11" BorderBrush="#EFDFD0" BorderThickness="0,1,0,0">
+     <StackPanel>
+      <TextBlock Name="ChainTitle" Text="绑定到" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" Margin="0,0,0,7"/>
+      <ComboBox Name="Chain" Height="32" VerticalContentAlignment="Center"/>
+      <Button Name="AttachCurrent" Content="绑定至当前骨链" Padding="2,5" Margin="0,7,0,0" Visibility="Collapsed"/>
+      <Button Name="Add" Content="＋ 新建骨链并绑定" Padding="2,6" Margin="0,8,0,0" Style="{StaticResource primary}"/>
+      <TextBlock Name="LinkHint" Style="{StaticResource note}" Margin="0,6,0,0"/>
+     </StackPanel>
+    </Border>
+    <ListBox Name="Targets" BorderThickness="0" Padding="6,0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+   </DockPanel>
+   <DockPanel Name="ChainsPane" Visibility="Collapsed">
+    <StackPanel DockPanel.Dock="Top" Margin="10,10,10,5">
+     <TextBlock Text="骨骼" Foreground="#753B45" Style="{StaticResource heading}"/>
+     <Button Name="DrawChain" Content="＋ 绘制骨链" Style="{StaticResource primary}" Margin="0,6,0,0" MinHeight="28" Padding="2,3"/>
+     <TextBlock Name="DrawHint" Style="{StaticResource note}" LineHeight="18" Margin="0,8,0,0"/>
+    </StackPanel>
+    <Border DockPanel.Dock="Bottom" Background="#FFFAF6" Padding="13,12" BorderBrush="#EFDFD0" BorderThickness="0,1,0,0">
+     <StackPanel>
+      <TextBlock Text="骨链名称" Style="{StaticResource note}"/>
+      <TextBox Name="ChainName" MaxLength="32" Margin="0,3,0,5" Height="27" VerticalContentAlignment="Center" Padding="6,0" BorderBrush="#D8C4B9"/>
+      <UniformGrid Columns="2"><Button Name="Rename" FontSize="12" MinHeight="26" Padding="0,3" Content="重命名" Margin="0,0,3,0"/><Button Name="Remove" Content="删除" FontSize="12" MinHeight="26" Padding="0,3" Margin="3,0,0,0" Foreground="#A34446"/></UniformGrid>
+     </StackPanel>
+    </Border>
+    <TreeView Name="BonesList" Padding="2,2" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="False"/>
+   </DockPanel>
+  </Grid>
+
+  <Grid Name="WorkSurface" Grid.Column="0" Grid.ColumnSpan="3" Background="#F3EBE5">
+   <Grid Name="Stage" AutomationProperties.HelpText="拖动空白处、按住右键或中键平移，单击右键取消操作" Panel.ZIndex="1" ClipToBounds="True" Background="Transparent">
+    <Image Name="Frame" Stretch="Uniform" IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality"/>
+   </Grid>
+   <StackPanel Name="ZoomBar" Panel.ZIndex="12" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,12" Visibility="Collapsed">
+    <Button Name="Fit" Content="全图" Padding="8,5" ToolTip="让整个工程适应画布"/>
+    <Button Name="Upper" Content="默认" Padding="8,5" Margin="5,0,0,0" ToolTip="恢复工程的默认视角"/>
+    <Button Name="Focus" Content="定位本层" Padding="8,5" Margin="5,0"/>
+    <Button Name="Isolate" Content="单看关联" Visibility="Collapsed" Margin="0,0,5,0" Padding="7,5" ToolTip="只在画布上显示当前骨链和关联部件，不更改工程可见性"/>
+    <Button Name="Minus" Content="−" FontSize="15" Width="32" Padding="0" AutomationProperties.Name="缩小画布" ToolTip="围绕画布中心缩小"/>
+    <Border Background="#FFF9F4" Margin="3,0" Width="51" CornerRadius="6" BorderBrush="#DFCABB" BorderThickness="1" ToolTip="以全图为 100%。滚轮围绕指针缩放。">
+     <TextBlock Name="ZoomValue" FontSize="12" Foreground="#743B48" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    </Border>
+    <Button Name="Plus" Content="+" FontSize="15" Width="32" Padding="0" AutomationProperties.Name="放大画布" ToolTip="围绕画布中心放大"/>
+   </StackPanel>
+  </Grid>
+  <Grid Grid.Column="2" Background="White" Name="Right" Panel.ZIndex="16" IsEnabled="False">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <StackPanel Margin="13,13,13,9">
+    <TextBlock Text="编辑模式" Foreground="#753B45" Style="{StaticResource heading}" Margin="0,0,0,11"/>
+    <UniformGrid Name="Modes" Columns="3"><Button Name="Mesh" Content="网格" Padding="1,5" FontSize="12"/><Button Name="Bind" Content="绑定" Padding="1,5" FontSize="12" Margin="2,0,0,0"/><Button Name="Bones" Content="骨骼" Padding="1,5" FontSize="12" Margin="2,0"/><Button Name="Effects" Content="动效" Padding="1,5" FontSize="12" Margin="0" ToolTip="为选中部件设置动效并实时预览" Visibility="Collapsed"/></UniformGrid>
+   </StackPanel>
+    <DockPanel Grid.Row="1" Name="JointPanel" Visibility="Collapsed">
+     <StackPanel DockPanel.Dock="Top" Margin="12,3,12,0">
+      <DockPanel>
+       <Button Name="ToBind" Content="限制 ›" DockPanel.Dock="Right" FontSize="12" MinHeight="25" Padding="7,2" ToolTip="设置这条骨链的活动范围"/>
+       <TextBlock Name="SelectedBone" Foreground="#753B45" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="1,0,6,0"/>
+      </DockPanel>
+      <TextBlock Name="BoneStatus" Style="{StaticResource note}" Margin="1,3,0,0"/>
+      <CheckBox Name="EditRest" Content="调整绑定点" Margin="1,6,0,0"/>
+      <Border Height="1" Background="#EFDFD0" Margin="0,9,0,8"/>
+      <DockPanel>
+       <CheckBox Name="OnlyLinked" DockPanel.Dock="Right" Content="只看已选" FontSize="11" Foreground="#795E60"/>
+       <TextBlock Name="LinkCount" Text="关联部件" Foreground="#753B45" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="13"/>
+      </DockPanel>
+      <Border Margin="0,7,0,6" Background="#FFFCF8" BorderBrush="#E6D3C9" BorderThickness="1" CornerRadius="7">
+       <DockPanel Height="29" Margin="8,0,3,0">
+        <Path Data="M 10,6 A 4,4 0 1 1 2,6 A 4,4 0 1 1 10,6 M 9,9 L 13,13" Stroke="#946961" StrokeThickness="1.4" Height="15" Width="16" VerticalAlignment="Center"/>
+        <Button Name="ResetFilter" DockPanel.Dock="Right" Content="×" Visibility="Collapsed" Padding="5,0" BorderBrush="Transparent" Background="Transparent" MinHeight="22" FontSize="16" ToolTip="清空搜索"/>
+        <Grid>
+         <TextBlock Name="PartPlaceholder" Text="搜索部件或骨链" VerticalAlignment="Center" Margin="6,0,0,0" FontSize="12" Foreground="#967C72" IsHitTestVisible="False"/>
+         <TextBox Name="PartFilter" Foreground="#503638" Padding="4,0" VerticalContentAlignment="Center" BorderThickness="0" Background="Transparent" FontSize="12" AutomationProperties.Name="搜索部件或骨链"/>
+        </Grid>
+       </DockPanel>
+      </Border>
+     </StackPanel>
+     <Grid>
+      <ScrollViewer Name="PartScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="7,0,5,0">
+       <StackPanel Name="Linked"/>
+      </ScrollViewer>
+      <TextBlock Name="NoParts" Margin="15,8" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center" Style="{StaticResource note}" Visibility="Collapsed"/>
+     </Grid>
+    </DockPanel>
+
+   <DockPanel Name="EffectInspector" Grid.Row="1" Visibility="Collapsed" Margin="12,2,10,6">
+     <StackPanel DockPanel.Dock="Top">
+       <DockPanel VerticalAlignment="Center">
+         <CheckBox Name="EffectEnabled" Content="启用" DockPanel.Dock="Right" FontSize="12" VerticalAlignment="Center"/>
+         <Button Name="TryGravity" DockPanel.Dock="Right" Content="试摆" Visibility="Collapsed" FontSize="12" Padding="7,3" Margin="0,0,8,0" ToolTip="轻推一次，观察发梢回摆到静止。"/>
+         <TextBlock Name="EffectTitle" TextTrimming="CharacterEllipsis" Foreground="#773949" FontSize="16" FontWeight="SemiBold"/>
+       </DockPanel>
+       <TextBlock Name="EffectOwner" Style="{StaticResource note}" TextWrapping="Wrap" Margin="0,4,0,8"/>
+     </StackPanel>
+     <ScrollViewer Name="EffectScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="0,0,6,6">
+       <ComboBox Name="MotionSlots" Visibility="Collapsed" Height="29" Margin="0,0,0,6" VerticalContentAlignment="Center"/>
+       <UniformGrid Name="MotionKinds" Visibility="Collapsed" Columns="4" Margin="-2,0,-2,5"/>
+       <UniformGrid Columns="2">
+         <Button Name="TriggerEffect" Background="#8B4753" Foreground="#FFFFFF" Content="试摆" FontSize="12" MinHeight="29" Padding="2,3" Margin="0,0,3,0"/>
+         <Button Name="ResetEffect" Content="恢复默认" FontSize="12" MinHeight="29" Padding="2,3" Margin="3,0,0,0"/>
+       </UniformGrid>
+       <WrapPanel Margin="0,9,0,4">
+         <CheckBox Name="EffectGuide" Content="发束轨迹" IsChecked="True" FontSize="12" Margin="0,0,10,3"/>
+         <CheckBox Name="EffectSolo" Content="单看部件" FontSize="12" Margin="0,0,0,3"/>
+       </WrapPanel>
+       <Border Background="#EFDFD0" Height="1" Margin="0,2,0,4"/>
+       <StackPanel Name="EffectRows"/>
+      </StackPanel>
+     </ScrollViewer>
+   </DockPanel>
+   <ScrollViewer Name="RightScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+   <StackPanel Margin="14,0,14,12">
+    <TextBlock Name="Tip" Style="{StaticResource note}" Text="选择图层并拖动控制点。" Margin="0,13,0,10" LineHeight="19"/>
+    <StackPanel Name="MeshPanel">
+     <Button Name="StartMotion" Content="添加图层动效  ›" Style="{StaticResource primary}" Visibility="Collapsed" Margin="0,2,0,9" Padding="4,6"/>
+     <Expander Name="MeshExport" Header="兼容导出" Foreground="#80665A" Margin="0,4,0,8"><Button Name="Preset" Content="导出网格 JSON" ToolTip="仅导出旧编辑器兼容的网格参数。骨骼和可见性请保存完整工程。" Margin="0,9,0,0"/></Expander>
+     <DockPanel Margin="0,8,0,10"><TextBlock DockPanel.Dock="Right" Name="RadiusValue" Foreground="#994D52"/><TextBlock Text="影响半径"/></DockPanel>
+     <Slider Name="Radius" Minimum="1" Maximum="260" Value="92" IsSnapToTickEnabled="True" TickFrequency="1"/>
+     <TextBlock Name="Pairing" Style="{StaticResource note}" Margin="0,9,0,2"/>
+     <StackPanel Name="CustomPair" Visibility="Collapsed">
+      <TextBlock Text="正反面配对" Margin="0,5,0,7"/>
+      <ComboBox Name="Pair" Height="31" VerticalContentAlignment="Center" ToolTip="共享笔刷与骨链。错开的部分会按相对位置联动。"/>
+     </StackPanel>
+    </StackPanel>
+    <StackPanel Name="BonePanel" Visibility="Collapsed">
+     <UniformGrid Name="ArmChoice" Columns="2" Visibility="Collapsed"><Button Name="LeftArm" Content="左臂" Padding="3,5" Margin="0,0,3,3"/><Button Name="RightArm" Content="右臂" Padding="3,5" Margin="3,0,0,3"/></UniformGrid>
+     <CheckBox Name="Rest" Content="调整绑定点" Margin="0,1,0,7"/>
+     <Border Margin="0,7,0,9" Padding="9" Background="#FCF6F2" CornerRadius="8" BorderThickness="1" BorderBrush="#EDDAD2">
+      <StackPanel>
+       <StackPanel.Resources>
+        <Style TargetType="TextBox"><Setter Property="Height" Value="28"/><Setter Property="Padding" Value="3,0"/><Setter Property="BorderBrush" Value="#D8C4B9"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="FontSize" Value="13"/></Style>
+       </StackPanel.Resources>
+       <TextBlock Name="RangeTitle" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#783A46" Margin="0,1,0,8"/>
+       <CheckBox Name="Restrict" Content="启用限制并锁定骨长" FontSize="12" Margin="0,0,0,8"/>
+       <DockPanel><TextBlock Text="根部半径 · px" VerticalAlignment="Center" FontSize="12"/><TextBox Name="Travel" Width="49" HorizontalAlignment="Right" ToolTip="根部可移动的最大距离，填 0 固定根部"/></DockPanel>
+       <TextBlock Text="局部旋转范围 · 度" FontSize="12" Margin="0,9,0,6"/>
+       <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition/><ColumnDefinition Width="15"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="33"/><RowDefinition Height="33"/></Grid.RowDefinitions>
+        <TextBlock Text="上段" VerticalAlignment="Center" FontSize="12"/><TextBox Name="Start1" Grid.Column="1"/><TextBlock Grid.Column="2" Text="至" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="11"/><TextBox Grid.Column="3" Name="End1"/>
+        <TextBlock Text="下段" Grid.Row="1" VerticalAlignment="Center" FontSize="12"/><TextBox Grid.Row="1" Name="Start2" Grid.Column="1"/><TextBlock Grid.Column="2" Grid.Row="1" Text="至" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="11"/><TextBox Grid.Column="3" Grid.Row="1" Name="End2"/>
+       </Grid>
+       <StackPanel Name="BlendControls" Margin="0,7,0,0">
+         <CheckBox Name="PinChildTips" Content="平移时固定子链末端" Visibility="Collapsed" FontSize="12" Margin="0,1,0,8" ToolTip="拖动当前骨链根部时，让未锁定骨长的直属子链保持末端位置。移动相机时，手腕跟随，肘部留在袖口。"/>
+         <CheckBox Name="Ribbon" Content="沿骨链弯曲长带" FontSize="12" Margin="0,1,0,8" ToolTipService.ShowOnDisabled="True" ToolTip="适用于竖向的背带、缎带等细长图层。先取消锁定骨长，再勾选此项。"/>
+         <TextBlock Name="RibbonHint" Visibility="Collapsed" TextWrapping="Wrap" FontSize="11.5" Foreground="#825C53" Margin="0,0,0,8" Text="起点、中点和末端形成平滑曲线。应用后拖动中点，调整长带的下垂程度。"/>
+         <DockPanel><TextBlock Name="BlendValue" DockPanel.Dock="Right" FontSize="12" Foreground="#8C4748"/><TextBlock Text="关节过渡" FontSize="12"/></DockPanel>
+         <Slider Name="JointBlend" Margin="0,4,0,0" Minimum="5" Maximum="80" TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" ToolTip="扩大肘部等关节的平滑过渡，减少急弯挤压"/>
+       </StackPanel>
+       <Button Name="TryPose" Margin="0,8,0,0" Padding="3,7" Background="#81434D" Foreground="White" Content="应用并试动作"/>
+      </StackPanel>
+     </Border>
+
+    </StackPanel>
+    <Border Height="1" Background="#EFDFD0" Margin="0,17"/>
+    <TextBlock Text="关键帧" Foreground="#753B45" Style="{StaticResource heading}"/>
+    <TextBlock Name="Keys" Style="{StaticResource note}" Margin="0,9,0,12" Text="无"/>
+    <Border Height="1" Background="#EFDFD0" Margin="0,17"/>
+   </StackPanel>
+   </ScrollViewer>
+   <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="#EFDFD0" Padding="9,8" Background="#FFFBF8">
+    <DockPanel>
+     <Button Name="Clear" Content="清除帧" Padding="5,4" FontSize="12" Margin="0,0,5,0" Foreground="#964554"/>
+     <UniformGrid Columns="2"><Button Name="Undo" Content="撤销" Padding="2,5" Margin="0,0,2,0"/><Button Name="Redo" Content="重做" Padding="2,5" Margin="2,0,0,0"/></UniformGrid>
+    </DockPanel>
+   </Border>
+  </Grid>
+ </Grid>
+ <DockPanel Name="Timeline" Panel.ZIndex="20" Grid.Row="2" Margin="16,0" IsEnabled="False">
+  <Button Name="Play" Content="▶  播放" Style="{StaticResource primary}" VerticalAlignment="Center" Width="85"/>
+  <Button Name="Down" Content="0%" VerticalAlignment="Center" Margin="15,0,8,0"/>
+  <TextBlock Name="Progress" DockPanel.Dock="Right" FontSize="16" VerticalAlignment="Center" TextAlignment="Right" Width="66" FontWeight="SemiBold" Foreground="#8C4748" Text="0%"/>
+  <Button Name="Fold" DockPanel.Dock="Right" Content="100%" Margin="8,0" VerticalAlignment="Center"/>
+  <StackPanel Name="FrameTools" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed" Margin="6,0,0,0" VerticalAlignment="Center">
+    <Button Name="Earlier" Content="‹" ToolTip="上一个关键帧" Padding="7,3" MinWidth="26"/>
+    <Button Name="PinKey" Content="＋ 帧" ToolTip="将当前位置的形状记录到本轨道" Margin="3,0" Padding="6,4"/>
+    <Button Name="Later" Content="›" ToolTip="下一个关键帧" Padding="7,3" MinWidth="26"/>
+  </StackPanel>
+  <Slider Name="Pose" Minimum="0" Maximum="100" VerticalAlignment="Center" IsSnapToTickEnabled="True" TickFrequency="1" LargeChange="5" IsMoveToPointEnabled="True"/>
+ </DockPanel>
+  <Border Grid.Row="3" Background="#F4E7DC" Padding="16,0"><DockPanel><TextBlock Name="Quality" DockPanel.Dock="Right" Visibility="Collapsed" VerticalAlignment="Center" FontSize="12" Foreground="#6D6A88" Margin="14,0,0,0"/><TextBlock Name="Note" VerticalAlignment="Center" FontSize="12" Foreground="#684C49" Text="拖入文件或从案例开始，原图会保留。" TextTrimming="CharacterEllipsis"/></DockPanel></Border>
+ <Grid Name="Empty" Grid.Row="1" Grid.RowSpan="2" Panel.ZIndex="100" Background="#FFFAF6">
+  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="280">
+   <Border Name="LoadMark" HorizontalAlignment="Center"/>
+   <TextBlock Name="LoadMessage" Text="正在打开角色工程" FontSize="17" FontWeight="SemiBold" Foreground="#643C48" HorizontalAlignment="Center" Margin="0,13,0,7"/>
+   <TextBlock Name="LoadDetail" Text="读取图层、网格与骨骼" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Style="{StaticResource note}"/>
+   <Border Name="LoadTrack" Background="#F0DFD7" ClipToBounds="True" Height="3" Width="154" Margin="0,18,0,0" CornerRadius="1.5">
+    <Border Name="LoadStroke" Background="#985564" Height="3" CornerRadius="1.5" HorizontalAlignment="Left" Width="58"/>
+   </Border>
+  </StackPanel>
+ </Grid>
+
+</Grid>
